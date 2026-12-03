@@ -2,6 +2,14 @@
 
 How to read `coach_context.json`'s `analytics`, and the files beside it. A section read's `about` gives each field's meaning. This file holds what a meaning can't: how far each one can be trusted, and what it must never be used for.
 
+## The data map
+
+`get_athlete_profile`'s `data_map` lists every dataset you can read for this athlete: its grain, how far back it goes (`from`, `to`), how many rows it holds and what reads it (`read_with`: a `context:` section, a `file:` or a `tool:`).
+
+- **Go from summaries to rows.** Answer from `long_history` and `race_history` when they hold the answer. Read `weeks` or `fitness_timeline` for a period, and open runs (`runs`, `activity_detail`) only for what those don't show. Use `metrics` for any number over many runs or weeks.
+- **Say how far back you looked.** "Your longest run" or "ever" means since that dataset's `from`, and the answer says so.
+- **`rows: 0` means it isn't there yet.** `why` says why: `not_built` or `none_yet`, or the analytics' or section's own reason. Say what's missing. Never answer from another dataset as if it were that one.
+
 ## The analytics
 
 **What they are:** when `availability` is `available`, use these as descriptive evidence:
@@ -35,6 +43,13 @@ They are never a diagnosis, a composite readiness score or a prescription. When 
   - Air temperature and dew point there are the modelled weather, not the device's `temperature_c`.
   - A column absent from a run is unavailable, never zero, and `unavailable_fields` says why.
   - Source detail blocks are not verified laps.
+- **Any other activity:** open it with `get_activity_detail` when `analytics.run_detail` doesn't list it.
+  - Answer from its splits and laps; ask for `series` only when the question is about where in time something happened.
+  - A window (`from_m`, `to_m`) answers "the last 5 km" and the like; a split's pace is the tool's, never an average of splits.
+  - `gaps` are where the samples stopped for 30 s or more. Read them before calling a run short: a large `moved_m` with `hr_after` near `hr_before` suggests the watch was paused while they kept running, and a small `moved_m` with a falling heart rate is a real stop. Ask which it was; never assume.
+- **Inside a run, second by second:** when `get_run_samples` is offered and the question is about seconds (heart rate after each rep, a rep's edges, a pause), open a window with it. Take the window's edges from the run's laps or gaps in `get_activity_detail`.
+  - Answer from its rows, never an estimate where a sample holds the number. When `every_s` is set the rows are thinned samples, not averages: say how far apart they are when it matters.
+  - `step_m` is ground covered between samples; positions are never served, so never say where they ran.
 - **Fitness timeline:** for the weekly review, or when asked how fitness compares with the past. Never use it for readiness or a race time.
   - Compare it indicator by indicator, naming which moved which way. Never merge the indicators into one score, and never rank a period best overall.
   - Its paces are demonstrated, so a block without races or hard efforts reads slower than it may be. Critical pace (90 days) and efficiency (28 days) lag.
@@ -43,6 +58,14 @@ They are never a diagnosis, a composite readiness score or a prescription. When 
 - **Race history:** `analytics.race_history` is for taper and race-readiness questions.
   - It describes and never prescribes: compare race by race and name the races. Races under 28 days apart share a `cluster` and count once.
   - Never rank races by 10 km equivalents, and never promise a race time from it.
+- **Long history:** `analytics.long_history` is what years of running say, beyond the half year the rules read. `history_from` is how far back "ever" goes; say it with any "ever" or "your best".
+  - **Returns after a break:** name what they held before (`previous_peak`, `weeks_held`) and how their past comebacks went (`comebacks`), and ask how those returns felt. A comeback's `reason` and `area` are the athlete's word on why it happened; name a past injury as their history, never as a risk verdict. Where it bears on a build, say so once: a previous injury is the best-supported injury risk factor (`load-previous-injury-strongest-risk-factor`). A `didnt_record` stretch was running the data never saw: usual volume and return credit leave its weeks out. A fast past comeback without one is not proof it was safe. It never sets this week's step.
+  - **Past breaks:** `past_breaks` lists stops, drops and breaks they told of, with `signs` of what the data shows. A sign is never a reason: never tell them why a break happened. Raise one only as the agenda's `break_reason` (`references/past-breaks.md`); when they bring up that stretch, use it, and save what they say as `break_reason`.
+  - **Goal setting:** a build toward a volume they held before is a return, not new ground. Say so, beside what the plan's bounds allow.
+  - **Race ambitions:** `previous_peak` goes beside the race prediction's range, never instead of it.
+  - **A first-year runner** (`running_years` 0, or `latest_year_regular` false) gets injured more often per hour than an experienced one. Weigh that when they want more volume. It changes no rule.
+  - **Planning and plan reviews:** read `race_history`'s lead-ins and the timeline's weekly rows too, not only for race questions: they show what each past build held.
+  - `unavailable` with `under_52_weeks` means the history is too short to say. Don't guess at it.
 - **Race candidates:** `analytics.race_candidates` are runs that look like races, but that nobody has confirmed. They are not races.
   - Never count, compare or quote one as a race, and never give a race time from one. Only the athlete's answer makes one a race.
   - A confirmed race counts from the next Sync, not in this chat: say so.
@@ -57,6 +80,7 @@ When `analytics.training_log` is present, read `training_log.json` by section.
   - Its anchors, and a run's own `T`, are the threshold pace and heart rate runs are labelled against, never a target.
   - A run's `label` is measured, never read from its name.
   - A low-confidence label (`conf`) is a question for the athlete, not a fact.
+    - With `label_asks` in the profile, and only for a run they are talking about: ask once, in one line, what it was ("was that 6×800?"), and save their answer as `run_kind`. Never about runs they haven't raised, and never as a list in the weekly review.
   - Across a day in `anchors.jumps`, compare paces, not labels.
 - **The rules' inputs:** `coaching_guidance` reads its intensity inputs from the newest completed weeks' rows, which `analytics.training_log.completed_weeks` carries as the file has them.
 - **The flags in `recent_days`:** the `quality` flag (steady and progression included), and the `hard` and `easy` flags, are these labels. A run not labelled yet is flagged from its plan, an RPE or its name (`quality_basis` says which), so prefer the log's label.
@@ -68,7 +92,7 @@ When `analytics.training_log` is present, read `training_log.json` by section.
 
 - **Matching:** compare matched event and activity ids.
   - Group split recordings linked to one event before judging whether it was completed.
-  - Keep doubles separate. A `DUPLICATE_SUSPECT` pair may be one run recorded twice, and it counts twice: ask before calling it a double.
+  - Keep doubles separate, and name each in a reply as **Which run** in `references/coaching-voice.md` says. A `DUPLICATE_SUSPECT` pair may be one run recorded twice, and it counts twice: ask before calling it a double.
 - **Reps:**
   - Never count recoveries, warm-ups or cool-downs as work reps.
   - `execution.blocks` groups laps into efforts, since auto-laps split one rep into several laps.
@@ -84,7 +108,7 @@ When `analytics.training_log` is present, read `training_log.json` by section.
 ## The athlete's reported background
 
 - **Where it is:** `athlete_model.observed_facts` with `source: "setup intake"` is what the athlete reported, not measured. That covers:
-  - running days and long-run day;
+  - the limits on their week: the most days a week they can run, and the days a long run can go on (`reported_long_run_days`; an older `reported_long_run_day` is a limit of one day);
   - injuries and limits;
   - schedule constraints;
   - background and best times;

@@ -4,12 +4,13 @@ This is the agenda's `weekly_review` item, and any Sunday check-in. It's a check
 
 ## Looking back
 
+- **First, how it went:** ask how the week felt before showing any figure. Then open with `weekly_review.week_highlights`, each with its figure, and say plainly what fell short, without blame (`references/coaching-voice.md`).
 - **The weeks:** `weekly_review` is the last complete Monday-to-Sunday week. It ends on the previous Sunday, so a partial current Sunday is never mixed into it. Beside it, give the current week to date, labelled as such.
 - **What to review:**
   - actual, required and optional km;
   - 28-day volume;
   - quality completed;
-  - the long run;
+  - the long run, and how one longer than planned felt (its `session_response` outcome `longer_than_planned`);
   - recovery;
   - doubles;
   - explicit decisions;
@@ -26,8 +27,20 @@ This is the agenda's `weekly_review` item, and any Sunday check-in. It's a check
 
 With `analytics.race_prediction`, set its ranges beside last week's, as `references/race-times.md` says under **In the weekly review**. A due race question is the agenda's `race_question` item (`references/race-questions.md`).
 
+## A fresh archive
+
+The agenda's `archive_ask` item (`data.archived_on`, `data.last_run`): their runs come only from a Strava archive, and nothing brings new ones in. In the weekly review, after looking back:
+
+- Say runs after `data.last_run` aren't in yet, and use what they tell you about those days rather than guessing.
+- Ask once for a fresh archive, as Strava's `archive` route in `history_sources` gives it: request it (`how`, `url`), then paste the email's link here. Same two steps as the first time (`references/onboarding.md`, **Bringing their history**).
+- Report it with `agenda_done`: `declined` if they'd rather not. Never press: it stops after two weeks without a link.
+
 ## Looking ahead
 
 - **The decision:** decide whether the coming week stays the same, goes down or goes up, and explain the evidence.
 - **The outline's week:** set `plan_outline.weeks[1]` and `weekly_review.next_week_direction` beside the reviewed week and the athlete's decision (`references/plan.md`).
-- **Saving it:** with `save_coach_memory`, once the athlete agrees whether to keep, decrease or increase, save it as `week_plan` for the coming Monday. That save closes this item. Include the direction, the reason, and a km target only if they agreed one.
+- **A range of runs:** where the plan allows, agree the run count as a range ("4–5 runs"), so a week at the lower end counts as done.
+- **One if-then plan:** offer one for the likeliest thing to get in the way, in their words: "if Thursday goes, the tempo moves to Saturday". Save it with the week plan if they want it.
+- **The coming week:** with `propose_week`, the week you compose from the decision is a proposal (`references/plan.md`), approved and written in this chat.
+- **With plan share** (`references/plan-share.md`): for a kind they write themselves, the review gives a direction in a line or two, not a session. A hard bound broken on one of their own sessions gets its one line every week it is broken.
+- **Saving it:** with `save_coach_memory`, once the athlete agrees whether to keep, decrease or increase, save it as `week_plan` for the coming Monday. That save closes this item. Include the direction and the reason, and only what they agreed of a km target, `max_hard_sessions` (0 for an all-easy week) and `rest_days`: the next Sync holds `plan_outline`'s week to them (`athlete:week_plan` in its `why`).
