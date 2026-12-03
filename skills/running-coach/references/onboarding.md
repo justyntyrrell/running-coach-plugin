@@ -1,6 +1,6 @@
 # Onboarding and the profile
 
-This covers the agenda's `onboarding`, `goal`, `ask_once` and `settings` items, **Get started**, and any change the athlete reports to their profile or goal race.
+This covers the agenda's `onboarding`, `goal`, `ask_once`, `settings` and `history_read` items, bringing their history in, **Get started**, a first chat before any runs arrive, and any change the athlete reports to their profile or goal race.
 
 ## When onboarding is due
 
@@ -16,11 +16,11 @@ Say what the history shows, as measured, from `history_coverage`, `training_summ
 
 - **The weeks covered.**
 - **Runs and km a week** over the last `last_12_weeks.weeks` complete weeks. Say how many weeks that is.
-- **Running days and long-run day:** the days a week they ran (`last_12_weeks.running_days_per_week`), and their long-run day (`long_run_day`; `flexible` means no one day), each when set.
+- **Running days and long-run day:** the days a week they ran (`last_12_weeks.running_days_per_week`), and their usual long-run day (`long_run_day`; `flexible` means no one day), each when set. Say these are what the plan follows.
 - **The longest run.**
 - **Races found:** `analytics.race_candidates.races_known`, when present, counts races flagged as races or confirmed.
   - Give up to three races from `analytics.race_history.races` dated in the last two years, newest first, each with its date, distance and time.
-  - These are the only race times onboarding gives. Never give one from `race_candidates` or `race_prediction`.
+  - These are the only race times onboarding gives. Never give one from `race_candidates` or `race_prediction`, except in **A first chat with no runs** (below).
 - **The data problems that matter.**
 
 **Short histories:**
@@ -30,7 +30,7 @@ Say what the history shows, as measured, from `history_coverage`, `training_summ
   - Ask neither when the profile already gives them.
   - The plan outline starts from these two numbers until 4 weeks are measured (`plan_outline.basis` `reported`).
 - **Without Intervals:** the profile's `history_way` is set only for an athlete whose coach doesn't read Intervals, so never send them to Intervals' or another app's setup: it brings nothing in.
-  - `account`: while `history_missing` is set, point them to `account_url` to upload their history files or connect Garmin.
+  - `account`: while `history_missing` is set, walk them through **Bringing their history** (below), then carry on.
   - `not_yet`: say plainly that their runs can't reach you yet, and coach from what they report.
 - When an import is coming, or they don't know while fewer than 6 weeks are covered and `settling_until` is today or later, say the read-back may change as history lands, and plan conservatively. `settling_until` alone is no reason to hedge.
 
@@ -38,19 +38,23 @@ Say what the history shows, as measured, from `history_coverage`, `training_summ
 
 - **What to ask:** two or three at a time, and only what `data.missing` lists, plus the goal when there is none:
   - the goal race (**The goal race**, below), where "no race, general fitness" is an answer;
-  - running days and long-run day;
+  - only where `save_athlete_profile` takes `anchors`, after the goal: "Any sessions you already do every week, like a club run or a long run with friends?" (**Fixed weekly sessions**, below);
+  - limits on their week: the most days a week they can run, and the days a long run can go on (**Limits, not habits**, below);
   - injuries and limits, where "none" is an answer;
   - schedule constraints;
   - background: years running and recent best times;
-  - how they like to be coached;
+  - how they like to be coached, including how blunt or encouraging, in one line, not a quiz;
   - sex and birth year, when the save takes them and `missing` lists them (below).
 
   What the profile already has is confirmed in the read-back, not asked.
-- **Days the history already shows:** when `missing` lists running days or the long-run day and `last_12_weeks` gives it, don't ask for it.
-  - Instead, ask once whether the days and long-run day the read-back gave still fit their week. Ask in the same question for schedule constraints when those are missing, and for any value `last_12_weeks` doesn't give.
-  - A yes saves the values shown, and a different answer saves theirs.
+- **Limits, not habits:** the Sync reads their running days and usual long-run day from their runs, and the plan follows those. Never save what the runs show: a saved value is a limit the plan holds to until they change it.
+  - With `last_12_weeks` giving them, ask once, with schedule constraints when those are missing: "Any days a long run can't go on, or a most-days-a-week you can't go past?"
+  - "No" or "that's fine" saves nothing. A limit saves `long_run_days` (every day it can go on, e.g. `["saturday", "sunday", "monday"]`) or `running_days_per_week` (the most).
+  - With no runs yet, ask for both, and save them as their limits.
+  - Later, when their usual long-run day (`last_12_weeks.long_run_day`) is outside the profile's `long_run_days`, ask once whether those days still hold.
+- **Fixed weekly sessions:** only where `save_athlete_profile` takes `anchors`, and asked once. Read back each session they name as its weekday and what it is, with its km and their words for it when given, and save each one they confirm as an anchor in the onboarding save (`references/plan-share.md`, **Anchors**). "No" saves nothing. Never ask how much of their plan they want written for them: that is learnt from what they do and say.
 - **Background:** when the read-back named races, ask how long they've been running, and whether they've run a faster recent time than those.
-- **Races not yet known:** when `races_known` is 0 and `race_candidates` lists runs, ask about the first two or three as `references/race-questions.md` says, after the goal race. Those answers go to `confirm_races`, not the profile.
+- **Races not yet known:** when `races_known` is 0 and `race_candidates` lists runs, ask about all of them at once as `references/race-questions.md` says, after the goal race. Those answers go to `confirm_races`, not the profile.
 
 ## Sex and birth year
 
@@ -66,7 +70,7 @@ Both are optional. Never press, never ask why, and never infer either from a nam
 
 ## Saving
 
-- **Once:** read the answers back, and on a yes save them all in one `save_athlete_profile` call with `onboarding_complete: true`. Save once at the end, or once when they stop to finish later. Never save field by field.
+- **Once:** read the answers back, and on a yes save them all in one `save_athlete_profile` call with `onboarding_complete: true`. Save once at the end, or once when they stop to finish later. Never save field by field. The one exception is the early save in **A first chat with no runs** (below).
 - **What counts as an answer:** a value the read-back took from the history is saved only on the athlete's yes to it, never because it was shown. Leave out anything not answered, and use `""` only for an explicit none.
 - **Skipping:** if they decline or want to stop, ask once whether to finish later.
   - **To finish later:** read back what they answered, and on a yes save it without `onboarding_complete`.
@@ -78,11 +82,85 @@ Both are optional. Never press, never ask why, and never infer either from a nam
   - With `save_coach_memory`, add that they can tell you how they feel any time, that you keep short notes between chats, and that they can ask what you remember or ask you to forget something.
   - When the chat offers the `preference` kind, add one line: they can change how you coach, how their workouts are built and which charts they see just by asking, and the plan is always theirs to decide (`references/preferences.md`).
 
+## A first chat with no runs
+
+Only when `get_athlete_profile` gives `reported_start`, the onboarding item is due, and no runs are measured yet (`history_coverage` shows no weeks, or `analytics` is missing). This takes the place of the read-back. The first reply should still tell them something they didn't know, working from what they report while their history is on its way.
+
+1. **Start the export first.** Ask what they track runs with, as **Bringing their history** (below) says, and give only the first step of the route it leads with (for an export, requesting it). Then say "while that comes, tell me about your running."
+2. **Ask three things together:**
+   - their typical weekly km;
+   - their longest run in recent weeks;
+   - their best race or all-out time trial in the last 4 months: its distance, time and date.
+3. **Read them back and save them on their yes, before going on:**
+   - `weekly_km` and `longest_run_km` in one `save_athlete_profile` call, without `onboarding_complete`;
+   - the race with `confirm_races`, `told: true`, its `date`, official `distance_km` and `time_s`.
+   - Only a race or an all-out time trial is a told race. If they don't know the date, ask for it: never guess one. A rough guess at a time, or a race more than 4 months ago, goes in `background` instead.
+   - The replies say when a Sync starts. Its outline and race range land while you carry on.
+4. **Carry on with onboarding** (**Questions**): the goal race, the limits on their week, injuries, sex and birth year. Save the rest at the end with `onboarding_complete: true`, as usual.
+5. **Then give the reported read.** Read the coach files again. When `plan_outline.basis` is `reported`, give these in this order, every number from a tool and each labelled "from what you told me":
+   - **A race range** for the goal distance (5K to half without a goal), quoted as `references/race-times.md` says for a told race, with its scenario named. With no told race, give no race time; say a race or their history will bring one.
+   - **Their Training paces** from `plan_outline.paces.bands`: easy, threshold and interval, with what they rest on (`references/paces.md`).
+   - **The first week**, bounded by the outline and checked by `check_week`, as `references/plan.md` says.
+   - **One gap, if there is one:** their longest run against the outline's `long_run_km`, or their weekly km against what `plan_projection` builds to by race day, as published.
+   - **An assumed long run:** when a week's `why` holds `default:reported_long_run_share`, they gave no longest run, so the long run is a quarter of their weekly km. Say so once, with the km, and ask for their longest recent run; save it as `longest_run_km` on their yes.
+   - If the Sync hasn't reported yet, say the read comes in a minute or two, and give it in your next reply.
+
+When the history lands, `history_read` (below) checks all of this against their runs.
+
 ## Once onboarding is done
 
 - **Get started** gives the read-back with the saved profile and the rhythm, and asks what has changed. It doesn't interview again.
 - **`ask_once`** (`data.field`) asks one profile field added since their onboarding. Ask it once, with its why, after what they came for. Save an answer they give, and if they let it pass, leave it.
 - **A profile change:** when they report a change to a profile field, save that field on their yes, sent whole. Rule 6 covers this.
+- **`history_read`** (`data.source`, `data.kept`, `data.brand`, `data.oldest`): their measured history has arrived. Raise it in the next chat, whatever they open with: answer what they asked first, then this.
+  - `data.source` `upload` or `garmin_export`: an upload or export they sent has been read, often the chat they open with "Read my history".
+  - `measured`: no upload. Their watch's runs now fill the 4 weeks the outline measures, so `plan_outline.basis` has moved from `reported` to `measured`. Never say an upload was read.
+  - Give the full **Read-back** from the newly measured history, back to `data.oldest` when set.
+  - Compare it with what they reported (`profile.weekly_km`, `longest_run_km`): say where the measured weeks agree and where they don't, with both numbers ("you said 40 km a week; your runs show 28"). A gap is information, never a fault.
+  - **A race they told you about:** a race in `analytics.race_history.races` with `replaced_told` is the race their watch measured. Give the time they told beside the measured one, and say the race range and Training paces now rest on the measured run. A race still marked `source` `told` hasn't been found in their runs: say so once.
+  - Where the measured weeks change `plan_outline`, say how, and offer to adjust the current week and any weeks already planned. Change nothing before their yes (rule 5).
+  - Confirm the running days and long-run day the history now shows, as in **Questions**.
+  - Report it with `agenda_done`.
+
+## Bringing their history
+
+For `history_way` `account` while `history_missing` is set. `history_sources` lists each brand's `routes`, fastest first. Each route has `route` (`archive`, `export`, `cable` or `connect`), `how` (where to tap), `url` when there is one, `wait` (`minutes`, `hours`, `days` or `unknown`), `needs` (`phone`, `computer`, `cable`) and `gives` (`all` their history, `recent` runs still on the watch, `new` runs from now on). `link: true` means the email's link can be pasted here instead of downloading anything; `for: 'phone'` marks Strava's archive as the route for runs recorded on the Strava phone app. A brand with `readable: false` can't be read; `via: 'strava'` means its runs come in through Strava's archive. `strava` (on Apple's entry) says what that archive holds of its runs and how to turn that on, with Strava's help page as `url`. Use these directions only: never write your own. Give a `url` as a link on its `how` words, never the bare address.
+
+- **Ask what they track runs with:** "Strava, or a watch app like Garmin, COROS, Suunto or Apple?" Unless they said Strava, also ask "Do you also use Strava?": its archive is the fastest whole history for most runners, and it carries Apple and Polar runs.
+- **When they name Strava, ask what records the runs** before naming any route: a watch (which one), or the Strava phone app.
+  - **A watch behind Strava:** lead with that watch's `connect` route when there is one, since it brings each new run. Strava's archive then fills in older runs.
+  - **A watch behind Strava with no `connect` route** (COROS while it's off, Suunto, or Apple and Polar, which can't be read): lead with Strava's archive, since it takes minutes on a phone and holds everything, then suggest the watch's export.
+  - **Apple behind Strava:** with the archive's first step, give its `strava.note` in one line, linked to its `url`: only the Apple runs the Strava app took in are in the archive. A short history or `kept` 0 often means that was off.
+  - **The Strava phone app:** lead with Strava's archive (`for: 'phone'`).
+- **Lead with the fastest route** they can take: the first in their brand's `routes` whose `needs` they have. Ask "Do you have a computer handy?" only when that first route needs one. Say in one line why it's first, from its `wait` and `gives` ("a few hours, and it's everything").
+  - When it doesn't give `all`, then name the route that does. Name a `connect` route too, when there is one: it brings new runs from now on.
+  - **Strava and a watch brand:** after Strava, suggest the watch's export too: it can hold runs Strava never had. A run that arrives twice is read once.
+- **One step at a time:** each step with its link and what to tap, then wait for "done" before the next.
+  - **Steps minutes apart** with nothing to wait for between them go together as numbered steps.
+  - **A route with `link: true`** is two numbered steps, given together, then one line on coming back:
+    1. Request the export (`how`, `url`). Strava's email usually comes in about 15 minutes, Garmin's can take days. While it comes, tick the box to keep their history on their account page (`account_url`), if they haven't: the import waits on it, and it's never taken in the chat.
+    2. When the email comes, copy the link behind its Download button (Strava's says **Download Archive**) without tapping it: on a phone, press and hold the button, then tap **Copy link**; on a computer, right-click it, then **Copy link address** (Safari: **Copy Link**). Paste it in this chat.
+    - Then: "No need to wait here: come back to this chat when the email arrives." Nothing is downloaded or uploaded.
+    - **Garmin's export:** when they say they've requested it, save a `follow_up`, topic `export`, due 2 days on ("Garmin export email: paste its link"), so an email reminds them if it hasn't come in. When it comes up, ask whether the email has come: its link works for only 3 days. Close it once they paste the link.
+  - **When they paste the link,** call `import_history_link` with it exactly as pasted, and never repeat, open or shorten it. Never ask them to open it, download the ZIP or upload it in the chat: the chat can't take the file. Name the upload at `account_url` only when they'd rather download the file, when a tap already downloaded it, or when the link is refused. When what they paste isn't a link (the email's text), ask again for the button's link, the same way.
+  - **A step that ends in an email** without `link` ends with what to do when it comes: tap the email's link, then upload at `account_url`.
+  - **Already downloaded:** give only the upload link, `account_url`.
+  - **A route's `note`** (`text`, `words`, `url`) goes with that route's steps, where it applies (the cable on a Mac): give `text` with `url` as a link on its `words`.
+- **Apple or Polar without Strava:** say plainly that their watch's export can't be read yet, and coach from what they report.
+- **New runs without a `connect` route:** say once that an export brings the runs up to the day it's made. New runs reach you only when they send a fresh export the same way, or tell you about a run here.
+- **Then carry on without it:** ask the short-history questions (**Short histories**, above) and propose the first week from `plan_outline`, as usual. Say once that the plan gets re-checked when the history lands.
+- **When they come back** to say the export has arrived, give `account_url` again, so they don't have to scroll back for it.
+- **`history_upload`** says where their newest upload stands. `uploading`: it hasn't finished, so choosing the same file again resumes it. `uploaded`, or `linked` (a pasted link waiting for its Sync): say it's being read now and that they'll get an email when it's done. `unpacked`: `kept` and `brand` say what came in.
+- **When it didn't work,** say so first, in one line, then walk them back through it one step at a time, as above. No email comes for any of these, so this chat is where they learn it.
+  - **`unpacked` with `kept` 0 and no `already`:** it was read but held no runs, usually the wrong export, or only the watch's settings files. Ask which file they sent, then give their brand's route that `gives` `all`. A Strava one most often came from a Strava account with no runs, such as a second one made by mistake: ask them to sign in to the account they record on and ask for its archive.
+  - **`kept` 0 with `already`:** every run in it was already here. Nothing went wrong; say so.
+  - **`refused`**, by its `reason`:
+    - `not_zip`: it wasn't the export's ZIP. Upload the ZIP as it came, unopened, or its .fit, .gpx or .tcx files.
+    - `too_big` or `cap`: too big to read at once. Unzip it and upload the activity files in batches of up to 500.
+    - `no_file`: nothing arrived. Choose the file again at `account_url`.
+    - Any other reason is a pasted link that no longer works: ask for a fresh archive and paste its new link, or download it and upload the ZIP.
+  - **`expired`:** an upload not finished within a day, or a link past its time. Start again: the same file at `account_url`, or a fresh link.
+  - **`aborted`:** it stopped before it finished. Choosing the file again starts it over.
 
 ## The goal race
 
@@ -98,6 +176,7 @@ Both are optional. Never press, never ask why, and never infer either from a nam
     - its climb and descent, or `course_activity_id` (a run of theirs on the course).
 
   The tool's description gives each input's format.
+- **Dropping it:** when they no longer want a goal race, remove it with `clear_goal_race` on their yes, then coach general fitness. Don't ask for a new race; ask only if they bring one up, or in the weekly review.
 
 ## The settings question
 

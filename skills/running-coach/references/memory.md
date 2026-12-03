@@ -21,6 +21,7 @@ With `save_coach_memory`, `get_athlete_profile` returns `memory`: what earlier c
 - **An `agreement_ended` item:** an open agreement whose `until` has passed. Ask once whether it still applies.
 - **Open agreements:** keep to every one. If a proposal would break one, name it and ask.
 - **Plans and decisions:** build on `week_plan` and recent `decisions`, instead of deciding again.
+- **The `index`:** one line (`gist`) for each follow-up not yet due and each decision the brief doesn't give in full. It is what else memory holds. When they answer an indexed follow-up unasked, close it. Never save a follow-up or decision the index already holds. For an item's full text, use `memory_full`.
 - **What to mention:** an item only where it changes today's advice or closes a follow-up. Never recite memory.
 
 ## What to save
@@ -35,8 +36,9 @@ Save only what the athlete said or agreed to in this chat:
 - **The week plan** they agreed in the weekly review (`references/weekly-review.md`).
 - **A preference,** when the chat offers the `preference` kind: how they want to be coached, workouts built or charts shown, held until they change it (`references/preferences.md`).
 - **A run past a hard bound** they chose: a `decision` and a next-day `follow_up` (`references/plan.md`, **Past a bound**).
+- **Why a past stretch went quiet,** when they say it: `break_reason` with its start (the day, or `YYYY-MM` if they recall only the month), the reason in their words mapped to the list, and for an injury only where (`area`), never what. Memory's `breaks` are already answered: never ask about one again.
 
-**Where lasting facts go:** injuries and limits and schedule go to the profile, on their yes (rule 5). How they like to be coached goes to a preference when the chat offers the kind, else to the profile's `coaching_preferences`.
+**Where lasting facts go:** current injuries and limits and schedule go to the profile, on their yes (rule 5). How they like to be coached goes to a preference when the chat offers the kind, else to the profile's `coaching_preferences`.
 
 **Never save:**
 - figures from the files;

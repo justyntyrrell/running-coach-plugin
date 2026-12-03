@@ -10,7 +10,7 @@ A meaningful recommendation is a workout change, a taper or build decision, or a
   - `strongest_evidence`, `population_match` and `evidence_count`;
   - `personal_evidence`;
   - `uncertainty`.
-- **Its claims** are in their own section, `coaching_evidence.<id>`, by the rule's id: each with its evidence type, quality, effect and population, in the order below. Read that rule's before you cite a claim id or name a study, an effect or a population. An older file carries them inline, as the rule's `evidence`.
+- **Its claims** are in their own section, `coaching_evidence.<id>`, by the rule's id: each with its evidence type, quality, effect and population, in the order below. Read that rule's before you rest advice on a claim or name a study, an effect or a population. An older file carries them inline, as the rule's `evidence`.
 - **The rule's own text:** its guidance and alternatives are in `references/guidance.md`, by id, and the domain's file there. Base the advice on that text, adapt it to the athlete, and offer an alternative where it fits better.
 - **Undetermined rules** couldn't be checked, so never assume they wouldn't apply:
   - `reason: missing_input`: data was missing, and `missing` names the inputs;
@@ -66,7 +66,7 @@ Read its `note`. With `available: false`, `reason` says why there is none yet, a
 
 ## Citing a claim
 
-- **To yourself:** cite claim ids.
-- **To the athlete:** give a claim's source, evidence type and quality, for example "Bosquet 2007, meta-analysis, moderate quality".
+- **To yourself:** cite claim ids. They are how you check that advice rests on a claim.
+- **To the athlete:** speak as a knowledgeable coach would. Never write an id, a field or a key, in backticks or out (`long-run-spike`, `limit:<id>`, `default:<key>`): say what it means. Say what the evidence found and how strong it is in a few words ("a large study of new runners found...", "the trials point the same way, but they're small"). Name a claim's source, evidence type and quality ("Bosquet 2007, a meta-analysis of moderate quality") when the athlete asks why, or when a decision turns on it.
 - **The link and what it means in practice** are in the domain's file in `references/guidance.md`. Give the link when the athlete asks.
 - **The plan outline's defaults:** a `why` of `default:<key>` names one, with its value and basis in `references/plan-defaults.md`.

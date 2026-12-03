@@ -1,6 +1,6 @@
 # Tapering and peaking before a race
 
-Rendered from the coaching knowledge (version 0bc54c126454); never edited by hand.
+Rendered from the coaching knowledge (version a2431231dcc2); never edited by hand.
 
 ## Rules
 
@@ -21,17 +21,17 @@ Rendered from the coaching knowledge (version 0bc54c126454); never edited by han
 
 ### taper-plan
 
-**Guidance:** Plan the taper now: when the last long run and the last hard session fall, and how far volume comes down in each of the final two weeks. Keep the final weeks falling in consecutive steps.
+**Guidance:** Plan the taper now: when the last long run and the last hard session fall, and how far volume comes down in each of the final two weeks. Keep the final weeks falling in consecutive steps. Until it starts, keep both a threshold session and a faster interval session most weeks, leaning toward the faster one as the race nears.
 
 **Purpose:** A taper decided in advance avoids a late rebound week or a crash block.
 
-**Uncertainty:** Evidence on taper length is mixed: about two weeks in pooled studies, three weeks in recreational marathoners, about a week in elite track runners.
+**Uncertainty:** Evidence on taper length is mixed: about two weeks in pooled studies, three weeks in recreational marathoners, about a week in elite track runners. The shift toward faster sessions near competition is what elite runners describe doing, not a trial result.
 
 **Alternatives:**
 
 - Start the reduction at 10 days rather than 14 when recent training has been lighter.
 
-**Claims:** taper-wang-endurance-components, taper-bosquet-2wk-volume-cut, taper-strict-consecutive-2-3wk-recreational, taper-elite-distance-runner-practice.
+**Claims:** taper-wang-endurance-components, taper-bosquet-2wk-volume-cut, taper-strict-consecutive-2-3wk-recreational, taper-elite-distance-runner-practice, intensity-elite-pyramidal-to-polarized.
 
 ### taper-no-late-overload
 
@@ -62,3 +62,10 @@ Each with its evidence type, quality, source and link, then what it means in pra
 - **taper-overload-only-without-overreaching** (rct, low quality; Aubry 2014, https://pubmed.ncbi.nlm.nih.gov/25134000/): Do not add a late crash block to bank fitness unless key-session performance is holding; if performance falls while fatigue is high, reduce load instead. Most peaks came in the first two weeks of the taper.
 - **taper-strict-consecutive-2-3wk-recreational** (observational, low quality; Smyth 2021, https://pubmed.ncbi.nlm.nih.gov/34651125/): Make the taper monotonic, each final week lower than the one before with no rebound week; do not copy the marathon-derived 3-week length to a half marathon directly.
 - **taper-wang-endurance-components** (meta_analysis, moderate quality; Wang 2023, https://pubmed.ncbi.nlm.nih.gov/37163550/): Keep intensity and frequency and cut volume by about 40-60%; smaller and larger cuts were not significant. Any duration up to 21 days worked. Expect freshness, not new fitness: VO2max and economy did not change.
+- **taper-warmup-easy-jog-no-clear-gain-30min-run** (rct, low quality; Zourdos 2017, https://pubmed.ncbi.nlm.nih.gov/27636554/): Before a race of 30 minutes or more, an easy-jog warm-up gave no clear gain over none in this small study, so there is no evidence here that a longer one helps. It did not test faster efforts in the warm-up and was not powered to find a small difference, so it neither supports nor rules out strides.
+- **taper-warmup-endurance-avoid-fatigue-heat** (narrative_review, very_low quality; Bishop 2003, https://pubmed.ncbi.nlm.nih.gov/12762825/): For long races, keep the warm-up light enough that it does not tire or overheat the runner, especially on a warm day; for a marathon that may mean little more than easy jogging (an inference from the review's principle, not a tested protocol). In a long start-corral wait or cold weather the review suggests keeping warm with clothing (passive heat) rather than repeating hard efforts. This is expert synthesis from 2003, not a trial.
+- **taper-warmup-high-intensity-5k-time-trial** (rct, low quality; Alves 2023, https://pubmed.ncbi.nlm.nih.gov/37293424/): Before a 5 km, a warm-up that ends with a few short reps near race effort can be slightly better than one kept entirely easy; the gain was about 0.6%. It is one small time-trial study in men, and the abstract does not give the gap between the warm-up and the start, so it does not settle timing or carry over to a half marathon or marathon.
+- **taper-warmup-meta-improves-most-outcomes** (meta_analysis, low quality; Fradkin 2010, https://pubmed.ncbi.nlm.nih.gov/19996770/): Warming up before a race is the default: the pooled evidence leans towards benefit and rarely shows harm. It does not say how large the gain is for a distance race or what the warm-up should contain, so it supports doing one, not any particular recipe.
+- **taper-warmup-priming-hard-needs-9min-recovery** (rct, low quality; Bailey 2009, https://pubmed.ncbi.nlm.nih.gov/19797685/): For races run near or above critical speed (roughly 1500 m to 5 km), a warm-up can include a sustained hard effort, but finish it with recovery before the gun: at least about 9-10 minutes, not a few. The evidence is 8 young men cycling to exhaustion in a laboratory, so it sets a direction and a rough timing, not a runner prescription.
+- **taper-warmup-race-pace-200m-800m** (rct, low quality; Ingham 2013, https://pubmed.ncbi.nlm.nih.gov/22868404/): Before a short track race (800 m, and plausibly up to 5 km), include one sustained race-pace effort in the warm-up rather than strides alone. One small 800 m trial, and the abstract does not give the gap between that effort and the start; Bailey 2009 suggests leaving roughly 10 minutes or more.
+- **taper-warmup-stretching-no-running-economy-effect** (meta_analysis, very_low quality; Warneke 2025, https://pubmed.ncbi.nlm.nih.gov/40442558/): Runners who like a few stretches before a race need not drop them for fear of worse economy; the pooled studies do not show it. This is about oxygen cost, not race time, and single trials of long static stretching (about 10-16 min) have shown slower runs, so keep any pre-race stretching brief.

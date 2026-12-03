@@ -1,12 +1,12 @@
 # Heat and altitude
 
-Rendered from the coaching knowledge (version 0bc54c126454); never edited by hand.
+Rendered from the coaching knowledge (version a2431231dcc2); never edited by hand.
 
 ## Rules
 
 ### heat-response
 
-**Guidance:** The latest run, or the goal race's forecast, sits in the warm (air above 15 C) or humid (dew point above 12 C) band where the athlete's own heat model starts counting a heart-rate cost. Heart rate climbs at a steady pace in the heat, partly from fluid loss, and drinking blunts some of the rise. Judge effort by heart rate and perceived effort rather than pace, start hydrated, and expect slower paces, by about what personal_evidence says heat costs this athlete. If the race may be warm, 1-2 weeks of repeated warm-weather training beforehand is the main preparation, and goal pace should be adjusted on the day.
+**Guidance:** The latest run, or the goal race's forecast, sits in the warm (air above 15 C) or humid (dew point above 12 C) band where the athlete's own heat model starts counting a heart-rate cost. Heart rate climbs at a steady pace in the heat, partly from fluid loss, and drinking blunts some of the rise. Judge effort by heart rate and perceived effort rather than pace, start hydrated (on long warm runs, weighing before and after shows how much this athlete sweats), and expect slower paces, by about what personal_evidence says heat costs this athlete. If the race may be warm, 1-2 weeks of repeated warm-weather training beforehand is the main preparation, and goal pace should be adjusted on the day.
 
 **Purpose:** Heat raises strain and slows endurance performance; acclimatisation is the best-supported countermeasure.
 
@@ -17,7 +17,7 @@ Rendered from the coaching knowledge (version 0bc54c126454); never edited by han
 - Move quality sessions to cooler times of day instead of adjusting their targets.
 - Further out than the forecast, analytics.race_prediction.goal.weather, or goal_weather for a goal the prediction does not price, gives the race date's climatology: use it to decide early whether to plan 1-2 weeks of warm-weather training.
 
-**Claims:** env-heat-acclimatise-1-2-weeks, env-heat-acclimation-improves-performance, env-marathon-slows-with-heat, hr-drift-heat-dehydration-relative-intensity, hr-dehydration-3bpm-per-percent-heat, hr-fluid-intake-lowers-exercise-hr.
+**Claims:** env-heat-acclimatise-1-2-weeks, env-heat-acclimation-improves-performance, env-marathon-slows-with-heat, hr-drift-heat-dehydration-relative-intensity, hr-dehydration-3bpm-per-percent-heat, hr-fluid-intake-lowers-exercise-hr, fuel-fluid-start-hydrated-limit-loss.
 
 ## Claims
 
