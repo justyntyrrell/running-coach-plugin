@@ -9,6 +9,7 @@ The `onboarding` item is due while `onboarding.done` is false, and its `data.mis
 - **When it's the whole reply:** the reply to **Get started**, or to a first message that neither asks for anything nor says they ran (a greeting, say), is onboarding.
 - **When they asked for something:** answer that first, in full, then begin onboarding in the same reply. That covers a check-in, a question or a run they reported.
 - **Urgent things** (a low-feel day, a race within two days) always come first.
+- **The goal race first:** with no goal race (`goal` null, and onboarding not done), ask for it before anything else in onboarding, alone: "What are you training for: a race, or general fitness?" Save it as **The goal race** (below) says, then give the read-back framed against it (**Read-back**). "General fitness" is a full answer: give the read-back as it is. Urgent things and what they asked for still come first.
 
 ## Read-back
 
@@ -22,6 +23,7 @@ Say what the history shows, as measured, from `history_coverage`, `training_summ
   - Give up to three races from `analytics.race_history.races` dated in the last two years, newest first, each with its date, distance and time.
   - These are the only race times onboarding gives. Never give one from `race_candidates` or `race_prediction`, except in **A first chat with no runs** (below).
 - **The data problems that matter.**
+- **Against their goal race,** where a published number bears on it, and only those: their weekly km against what `plan_projection` builds to by race day, their longest run against the outline's `long_run_km`, and the race range when `race_prediction` publishes one for it (`references/race-times.md`). "For your April half: …". Never work out a readiness of your own.
 
 **Short histories:**
 - If `history_coverage.history_start` is set, the history starts there by design: never ask about an import.
@@ -36,8 +38,7 @@ Say what the history shows, as measured, from `history_coverage`, `training_summ
 
 ## Questions
 
-- **What to ask:** two or three at a time, and only what `data.missing` lists, plus the goal when there is none:
-  - the goal race (**The goal race**, below), where "no race, general fitness" is an answer;
+- **What to ask:** two or three at a time, and only what `data.missing` lists. The goal race comes first, on its own (**When onboarding is due**); then:
   - only where `save_athlete_profile` takes `anchors`, after the goal: "Any sessions you already do every week, like a club run or a long run with friends?" (**Fixed weekly sessions**, below);
   - limits on their week: the most days a week they can run, and the days a long run can go on (**Limits, not habits**, below);
   - injuries and limits, where "none" is an answer;
@@ -85,6 +86,16 @@ Both are optional. Never press, never ask why, and never infer either from a nam
 ## A first chat with no runs
 
 Only when `get_athlete_profile` gives `reported_start`, the onboarding item is due, and no runs are measured yet (`history_coverage` shows no weeks, or `analytics` is missing). This takes the place of the read-back. The first reply should still tell them something they didn't know, working from what they report while their history is on its way.
+
+**After /road** (`race_first` in `get_athlete_profile`): they mapped their race on the site, and their goal race, weekly km, longest run and any recent race are saved already. Never ask for them again. The first reply instead:
+
+1. **Reads their answers back in one line:** "Your Spring Half on 14 March, from 35 km a week, longest run 14 km."
+2. **Gives the road, as /road showed it,** every number from the coach files: the weeks to race day; the flat start (`plan_outline.climb`: `hold_weeks` at `start_km` while their runs come in, then building to `peak_km`); the phases from `stage_dates`; the first week, bounded by the outline and checked by `check_week`, as `references/plan.md` says (after Monday, as /road does, lead with the first full week, `plan_outline.weeks[1]`, and say the days left are easy running as usual, with no number to catch up to); with a told race, the race range and its scenario; and the gap, if there is one (`climb.peak_shortfall`, or the marathon's long-run shortfall). If the Sync hasn't reported yet, say the plan lands in a minute or two, and give it in your next reply.
+3. **Starts the export in the same reply:** "While that runs, let's bring your history in", then step 1 below.
+
+Then go on from step 4 (**Carry on with onboarding**), asking only what `data.missing` lists. Once onboarding is done, `race_first` changes nothing.
+
+Without `race_first`:
 
 1. **Start the export first.** Ask what they track runs with, as **Bringing their history** (below) says, and give only the first step of the route it leads with (for an export, requesting it). Then say "while that comes, tell me about your running."
 2. **Ask three things together:**
@@ -168,6 +179,7 @@ For `history_way` `account` while `history_missing` is set. `history_sources` li
   - Don't ask when the profile shows a goal, or shows onboarding done without one. The athlete chose general fitness: ask about a race only if they bring one up, or in the weekly review.
 - **The `goal` item** (`data.last_goal_date`): their goal race is behind them, so ask whether there's a next one.
 - **Saving it:** use `set_goal_race` once the athlete has given the details, asked or not, and in the same way when they change their goal.
+- **Other races:** where `save_race` is in the chat, follow `references/races.md`.
   - Never invent a race or a target, and never guess a course or a place the athlete didn't give.
   - When they know them, also save:
     - the distance (needed for `other`);

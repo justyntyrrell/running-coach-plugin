@@ -1,6 +1,6 @@
 # Training-load progression, running injury and return to running
 
-Rendered from the coaching knowledge (version a2431231dcc2); never edited by hand.
+Rendered from the coaching knowledge (version 76d227fef896); never edited by hand.
 
 ## Rules
 
@@ -20,7 +20,7 @@ Rendered from the coaching knowledge (version a2431231dcc2); never edited by han
 
 ### weekly-volume-jump
 
-**Guidance:** The running distance of the last completed week (Monday to Sunday) was at least 30% above the weekly average of the 4 weeks before it, and above their usual weekly volume (the median of the last 12 completed weeks). Treat it as a prompt to review how they feel and the size of single runs, not as a hard limit. A jump back up to their usual volume, after a taper, a race or an easy week, is a return, not a jump: it does not fire.
+**Guidance:** The running distance of the last completed week (Monday to Sunday) was at least 30% above what they usually run (plan_outline.runner_normal's normal), or, at or above the most they have proven lately (its capacity), at least 30% above the weekly average of the 4 weeks before it. Treat it as a prompt to review how they feel and the size of single runs, not as a hard limit. A week back up to their normal, after a taper, a race or an easy week, is a return, not a jump: it does not fire.
 
 **Purpose:** Large weekly increases have a weak, inconsistent link with injury, strongest early in a build.
 

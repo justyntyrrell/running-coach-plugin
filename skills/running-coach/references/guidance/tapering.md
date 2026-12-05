@@ -1,6 +1,6 @@
 # Tapering and peaking before a race
 
-Rendered from the coaching knowledge (version a2431231dcc2); never edited by hand.
+Rendered from the coaching knowledge (version 76d227fef896); never edited by hand.
 
 ## Rules
 
@@ -53,6 +53,7 @@ Each with its evidence type, quality, source and link, then what it means in pra
 
 - **taper-bosquet-2wk-volume-cut** (meta_analysis, moderate quality; Bosquet 2007, https://pubmed.ncbi.nlm.nih.gov/17762369/): Default to a taper of about 10-14 days: bring weekly volume down progressively to roughly 40-60% below normal, keep quality at race-relevant intensity and keep the number of run days. It is a volume cut, not a load cut, so a 14-day load ratio stays above the volume ratio when intensity is kept.
 - **taper-elite-distance-runner-practice** (elite_practice, very_low quality; Spilsbury 2015, https://pubmed.ncbi.nlm.nih.gov/25189116/): A 7-14 day taper that keeps short, faster-than-race-pace interval work fits elite practice for a half marathon, which sits between those groups. It shows what elites do, not that it works.
+- **taper-elite-last-race-weeks-before-major** (elite_practice, very_low quality; Haugen 2022, https://pubmed.ncbi.nlm.nih.gov/35362850/): The best runners keep the weeks right before a goal race free of other races; that shows practice, not the closest a tune-up can safely be, and no study tested that spacing.
 - **taper-expected-gain-about-3pct** (narrative_review, low quality; Mujika 2003, https://pubmed.ncbi.nlm.nih.gov/12840640/): Expect a few percent at most and wide individual variation; treat the taper as removing fatigue and do not over-read one race.
 - **taper-gain-8km-cross-country-race** (observational, low quality; Luden 2010, https://pubmed.ncbi.nlm.nih.gov/20299622/): Expect a taper before a 5-10 km race to be worth about 3% against racing in normal training, as freshness rather than new aerobic fitness. It is one small study without a control group, so read it beside the pooled trials.
 - **taper-gain-spread-olympic-swimmers** (observational, low quality; Mujika 2002, https://pubmed.ncbi.nlm.nih.gov/12439774/): Treat a taper's gain as a range rather than a fixed bonus: about 1.5 points either side of the average between athletes, and a few get slower. Never promise one athlete the average.
@@ -60,6 +61,7 @@ Each with its evidence type, quality, source and link, then what it means in pra
 - **taper-keep-intense-running-short-taper** (rct, low quality; Houmard 1994, https://pubmed.ncbi.nlm.nih.gov/8007812/): Keep race-specific high-intensity running inside the taper rather than swapping it for cross-training.
 - **taper-keep-run-frequency** (rct, low quality; Mujika 2002, https://pubmed.ncbi.nlm.nih.gov/12165889/): Shorten runs rather than removing run days through the taper and race week; this agrees with the pooled frequency findings.
 - **taper-overload-only-without-overreaching** (rct, low quality; Aubry 2014, https://pubmed.ncbi.nlm.nih.gov/25134000/): Do not add a late crash block to bank fitness unless key-session performance is holding; if performance falls while fatigue is high, reduce load instead. Most peaks came in the first two weeks of the taper.
+- **taper-rest-only-week-no-gain** (rct, low quality; Shepley 1992, https://pubmed.ncbi.nlm.nih.gov/1559951/): Easing before a race means less running, not none: keep short fast running in the days before, as the pooled taper evidence also says. It does not show how few easy days a tune-up race needs.
 - **taper-strict-consecutive-2-3wk-recreational** (observational, low quality; Smyth 2021, https://pubmed.ncbi.nlm.nih.gov/34651125/): Make the taper monotonic, each final week lower than the one before with no rebound week; do not copy the marathon-derived 3-week length to a half marathon directly.
 - **taper-wang-endurance-components** (meta_analysis, moderate quality; Wang 2023, https://pubmed.ncbi.nlm.nih.gov/37163550/): Keep intensity and frequency and cut volume by about 40-60%; smaller and larger cuts were not significant. Any duration up to 21 days worked. Expect freshness, not new fitness: VO2max and economy did not change.
 - **taper-warmup-easy-jog-no-clear-gain-30min-run** (rct, low quality; Zourdos 2017, https://pubmed.ncbi.nlm.nih.gov/27636554/): Before a race of 30 minutes or more, an easy-jog warm-up gave no clear gain over none in this small study, so there is no evidence here that a longer one helps. It did not test faster efforts in the warm-up and was not powered to find a small difference, so it neither supports nor rules out strides.

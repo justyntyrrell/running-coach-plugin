@@ -1,6 +1,6 @@
 # Intensity distribution, periodization, threshold, VO2max and race-specific work
 
-Rendered from the coaching knowledge (version a2431231dcc2); never edited by hand.
+Rendered from the coaching knowledge (version 76d227fef896); never edited by hand.
 
 ## Rules
 
@@ -47,6 +47,7 @@ Each with its evidence type, quality, source and link, then what it means in pra
 - **intensity-blood-volume-carries-the-cardiac-gain** (observational, low quality; Bonne 2014, https://pubmed.ncbi.nlm.nih.gov/24622974/): Early VO2max gains run largely through more circulating blood rather than a remodelled heart, which is one reason a few weeks of consistent aerobic work can move VO2max. Treat it as mechanism from untrained adults: it says nothing about which session to run.
 - **intensity-easy-volume-predicts-elite-performance** (observational, low quality; Casado 2021, https://pubmed.ncbi.nlm.nih.gov/31045681/): Easy volume is not filler: protect it, and add tempo and short-interval work to it rather than replacing easy running with more intensity.
 - **intensity-elite-pyramidal-to-polarized** (elite_practice, very_low quality; Casado 2022, https://pubmed.ncbi.nlm.nih.gov/35418513/): For a half-marathon or marathon build, a pyramidal base (much easy running, regular threshold work, some faster work) with hard-easy days is consistent with elite practice.
+- **intensity-elite-races-count-as-quality** (elite_practice, very_low quality; Haugen 2022, https://pubmed.ncbi.nlm.nih.gov/35362850/): A race can stand in for that week's hard session at the matching intensity: a 5K for VO2max work, a 10K for VO2max or upper threshold work, a half for threshold work. That is elite practice, not a tested equivalence.
 - **intensity-hiit-central-sit-peripheral** (meta_analysis, low quality; Rosenblat 2022, https://pubmed.ncbi.nlm.nih.gov/35041180/): Treat the two as different jobs: longer hard intervals are the session that builds the heart's pumping side, short all-out sprints mainly work the muscle. For a distance runner chasing VO2max, make sustained intervals the staple and use sprints for other reasons, not as a swap.
 - **intensity-hiit-vs-continuous-vo2max-untrained** (meta_analysis, moderate quality; Milanović 2015, https://pubmed.ncbi.nlm.nih.gov/26243014/): Evidence that intervals are efficient for VO2max comes largely from untrained people; for a trained runner it supports including intervals, not replacing easy volume.
 - **intensity-interval-dose-small-in-trained** (meta_analysis, moderate quality; Rosenblat 2021, https://pubmed.ncbi.nlm.nih.gov/33826121/): For a trained runner, more or harder interval sessions give diminishing returns; spend quality where it is specific and recoverable rather than stacking more.

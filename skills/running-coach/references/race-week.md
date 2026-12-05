@@ -48,6 +48,12 @@ With `set_race_course` in the chat, and the goal race's course not yet a file or
 
 The file reaches the splits and the race-time range at the next Sync. A new goal race needs its own.
 
-## A race that isn't the goal race
+## Other races
 
-Asked for splits for a tune-up race, give even splits from its Race-today range in the chat (`references/race-times.md`), and say why they're plain: no course or weather is priced for it, and no plan is kept.
+Where `analytics.other_race_plans` is in the context (`references/races.md`):
+
+- **The items:** `race_week` and `race_final` with `data.goal_race` false name the race by `data.race_id`. Its numbers are in its `other_race_plans` entry, matched by `id`: `range` as `goal` above and `plan` as `race_plan`. Quote them as the main race's.
+- **`rest_for`:** the whole briefing above, in the same order. Its target is saved with `save_race` and its `id`, never `set_goal_race`. The taper is the easy day before it and its recovery after it, from `plan_outline`'s `other_race` days, not the main race's taper.
+- **`train_through`** (`race_final` only): a short race-day note. Give the range, even effort over the whole race as the splits show it, and the forecast when `range.weather.source` is `forecast`. Leave out the target question, the fuelling for a long race and the logistics questions.
+- **Its course:** `set_race_course` is the main race's. Its hills are placed by a run of theirs on the course, or by its climb and descent, saved with `save_race`.
+- **Without an entry,** for a tune-up race not saved: even splits from its Race-today range in the chat (`references/race-times.md`). Say why they're plain: no course or weather is priced for it. Offer to save it (`references/races.md`).
