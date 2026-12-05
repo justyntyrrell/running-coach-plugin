@@ -1,6 +1,6 @@
 # Long runs, volume and durability
 
-Rendered from the coaching knowledge (version a2431231dcc2); never edited by hand.
+Rendered from the coaching knowledge (version 76d227fef896); never edited by hand.
 
 ## Rules
 

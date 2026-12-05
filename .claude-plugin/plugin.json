@@ -1,7 +1,7 @@
 {
   "name": "pace-puffin",
   "displayName": "Pace Puffin Running Coach",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "An AI running coach that reads your own runs and training plan and coaches you from them: daily check-ins, race-time ranges and a planned week, with nothing changed without your yes.",
   "author": {
     "name": "Justyn Tyrrell"
