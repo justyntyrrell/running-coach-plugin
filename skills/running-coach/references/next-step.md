@@ -31,6 +31,7 @@ What loses waits for a later chat. Never two asks, and never a list of options.
 `data.feature` names one feature they haven't found. Give it in a sentence on what they get from it, with `next_step_url` as a link on your words when the profile has one:
 
 - **`training_page`:** their plan, recent runs and weekly mileage on one page, which they can add to their phone's home screen.
+- **`run_fixes`:** if a run ever looks wrong (the distance, the time, a run that isn't theirs, one their watch missed), they can tell you and you'll fix it: nothing changes without their yes, and any fix can be undone (`references/data-fixes.md`).
 - **`preferences`:** they can change how you coach, how their workouts are built and which charts they see, just by asking (`references/preferences.md`).
 - **`calendar_feed`:** their planned workouts in Apple, Google or Outlook Calendar, from a private link they make on that page.
 - **`race_outlook`:** they can ask any time how their goal race is shaping up. Offer it only: never quote a time here. When they ask, rule 4 applies.

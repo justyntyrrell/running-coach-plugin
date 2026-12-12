@@ -1,6 +1,6 @@
 # Heart-rate drift in prolonged running, heat and hydration, and heart-rate sensor validity
 
-Rendered from the coaching knowledge (version a2431231dcc2); never edited by hand.
+Rendered from the coaching knowledge (version 54b1dd8db555); never edited by hand.
 
 ## Rules
 

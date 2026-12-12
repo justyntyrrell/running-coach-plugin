@@ -10,8 +10,8 @@ A check-in is how the athlete says they feel today. It sits beside sleep, recove
 
 ## The scales
 
-- **Feel:** `good`, `ok`, `tired`, `sore` or `unwell`. A `sore` or `unwell` day, or soreness of 6 or more, is a low-feel day; `low_feel_7d` says whether the last 7 days held one.
-- **Legs, fatigue, motivation, stress and sleep** run 1 to 5, and soreness 0 to 10.
+- **Feel:** `good`, `ok`, `tired`, `sore` or `unwell`. A `sore` or `unwell` day, or soreness of 6 or more, is a low-feel day; `low_feel_7d` says whether the last 7 days held one that still holds. It holds until they say they feel better: a later `good` or `ok` (with soreness under 6) ends it, while `tired` does not, and the plan's low-feel caps lift with it at the next Sync. When a check-in ends it, say so in one line, and that the week's caps lift.
+- **Legs, fatigue, motivation, stress and sleep** run 1 to 5, and soreness 0 to 10. Legs: 1 dead, 3 normal, 5 very fresh. Fatigue (overall tiredness): 1 none, 3 some, 5 exhausted. Motivation: 1 none, 3 normal, 5 very high. Stress (outside running): 1 none, 3 moderate, 5 very high. Sleep (how they slept): 1 very poor, 3 OK, 5 great. Soreness (general muscle soreness): 0 none, 10 worst.
 - **The logged wellness scales:** soreness, fatigue, stress, mood, motivation and injury run from 1 to 4, and 1 is the good end of each. Never compare these with the check-in's own scales.
   - The files read a logged poor (3) or injured (4) injury mark as a low-feel day, and excellent (1) as a day that said how they feel.
   - A niggle (2) says neither, so ask how they feel. Hold `taper-shape` until they answer.
@@ -44,6 +44,11 @@ Without the item, ask only in these cases:
 ## What it changes
 
 - **A low-feel day:** propose the easier version of today, or rest, under rule 5, and say why in one line. The athlete may still choose the session.
+- **A tired day is not a low-feel day.** Tired is the normal state of training, and the files never count it as low feel. Read it against the week before you change anything: the week so far (`today.week_so_far`, or `analytics.training_log.week_so_far`) beside last week (`weekly_review`) and the usual week (`usual_weekly_km_12w`), and say where it stands in one line.
+  - **Keep the run:** keep today's session, or offer its easy version (shorter, or easy in place of a hard session), and let them pick.
+  - **Offer rest only with a reason beyond tired:** a low-feel day in the last 7 days, `recovery-deviations`, legs of 1, or a week already at or over its usual or its plan. Say which one.
+  - **Never rest alone when the week is behind:** when a day off would leave the week well under last week or the usual, offer a short easy run instead, and name rest as their choice, not the plan.
+  - *Why:* a rest day for every tired day takes volume out of a week that needed it, and the athlete has the final say on how they feel (rule 5).
 - **When it lasts:** after three low-feel days in a row, keep the plan easy and say once that it may be worth checking with someone. Say nothing more about it.
 - **Coach the training, not the body:** never guess what is behind how they feel, list warning signs, or set a soreness number as the condition for a session. Say what today and the next days hold, and that it changes with how they feel. If it lasts or worries them, say once that it may be worth checking with someone.
 
@@ -62,6 +67,8 @@ When the profile has `today`, a check-in reads it and nothing else unless the re
 - **DATA QUALITY:** `today.flags`.
 - **ACTIVE-RACE SIGNAL:** `today.race`. Its prediction is the goal distance's range from `analytics.race_prediction`, quoted under rule 4. Any other distance is a section read.
 - **Data age:** `today.as_of`, under rule 2. A run or today's wellness newer than it is still a live read.
+- **`stale`:** the brief was built for an earlier day (`built_for`). Its readiness, flags and guidance are that day's: name the date, and never present them as today's.
+- **`wellness_check`:** no recovery reading in the brief is dated today. Before judging today's readiness, call `get_wellness` if the chat has it and label what it gives as live. If today's isn't there either, say today's readings haven't arrived, judge by how the athlete says they feel, and never use an earlier night's sleep as last night's.
 
 `today.more` names the section that holds the rest. `today.trimmed` names what the cap left out.
 

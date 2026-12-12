@@ -1,6 +1,6 @@
 # Predicting race times from a runner's own races
 
-Rendered from the coaching knowledge (version a2431231dcc2); never edited by hand.
+Rendered from the coaching knowledge (version 54b1dd8db555); never edited by hand.
 
 ## Rules
 
@@ -23,6 +23,8 @@ Rendered from the coaching knowledge (version a2431231dcc2); never edited by han
 Each with its evidence type, quality, source and link, then what it means in practice.
 
 - **pred-big-data-in-sample-not-width** (observational, low quality; Emig 2020, https://pubmed.ncbi.nlm.nih.gov/33024098/): A fit to the races it was made from says little about how wide a prediction should be: judge a range by how well the method predicted races it had not seen, and keep a marathon projected from shorter races wide.
+- **pred-cs-field-test-durations** (systematic_review, low quality; Lipková 2025, https://pubmed.ncbi.nlm.nih.gov/40134905/): Trust a critical speed fitted from efforts spread over 7 minutes or more, from about 3 minutes up; a set of short efforts close together says little.
+- **pred-cs-from-training-data** (observational, low quality; Smyth 2020, https://pubmed.ncbi.nlm.nih.gov/32472926/): Training files can carry a runner's critical speed with a narrow band; never publish or build rules on D' from the same fit.
 - **pred-no-single-marathon-equation** (systematic_review, low quality; Keogh 2019, https://pubmed.ncbi.nlm.nih.gov/31575820/): Give a marathon prediction as a range, say which course and weather it assumes, and never present one equation's number as the answer.
 - **pred-pacing-10k-fast-start-individual** (rct, low quality; do Carmo 2016, https://pubmed.ncbi.nlm.nih.gov/26641740/): For a 10 km, a modestly fast first km is not reliably costly or helpful: the average effect was nil and the response split runners about in half. The coach should not prescribe a fast start, and can keep the opening km close to target pace. It does not identify in advance who tolerates a fast start, and says nothing about the half or full marathon.
 - **pred-pacing-early-pace-above-94-cs** (observational, low quality; Smyth 2020, https://pubmed.ncbi.nlm.nih.gov/32472926/): A start-line check can compare the planned early marathon pace with the runner's critical speed: an early pace above about 94% of it marks a higher risk of a severe late slowdown. It is a risk marker from observational data, not a proven target; it does not show that holding back below 94% makes a given runner faster, and most runners who crossed it did not collapse.

@@ -18,6 +18,18 @@ Before you connect: you make your Pace Puffin account the first time you connect
 
 Pace Puffin is a training tool, not medical advice.
 
+## What its tools can change
+
+Most of the coach's tools only read your data. These ones write, send or delete, always in your own Pace Puffin account, and the coach asks for your yes in the chat first:
+
+- **Your training calendar** (on Intervals.icu if you train there): add and change planned workouts, or write a whole week, which can delete the workouts it replaces (create_planned_workout, update_planned_workout, plan_week). propose_week only stores a draft week for you to approve, and decline_proposal records your no.
+- **Your races and profile**: save, change and remove your goal race and other races, their course file and your race answers, and save your profile (race, save_athlete_profile).
+- **The coach's memory**: save check-ins, agreements and notes, and delete them for good (save_coach_memory, forget_coach_memory); agenda_done records which questions were asked.
+- **Your run history**: drop, edit, join or add runs after showing you a preview, and every fix can be undone (fix_runs); import your history from a Strava or Garmin export link you paste (import_history_link, import_garmin_export); start a Sync (sync_now).
+- **Messages to us**: send_feedback sends your message to Pace Puffin support, who may email you back. Its leave kind asks us to delete your account and all your data, within 7 days.
+
+No tool publishes anything, takes a payment, or gives anyone else access to your data.
+
 ## Setup
 
 Install the plugin, then connect its server (https://pacepuffin.com/mcp) when Claude asks: you sign in to your Pace Puffin account there. Then try:

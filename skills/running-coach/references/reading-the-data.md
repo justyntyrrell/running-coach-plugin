@@ -1,6 +1,6 @@
 # Reading the data
 
-How to read `coach_context.json`'s `analytics`, and the files beside it. A section read's `about` gives each field's meaning. This file holds what a meaning can't: how far each one can be trusted, and what it must never be used for.
+How to read `coach_context.json`'s `analytics`, and the files beside it. A large section such as `analytics` comes back as a list of its parts: read only the parts the reply needs, by dotted path (`analytics.race_prediction`). A section read's `about` gives each field's meaning. This file holds what a meaning can't: how far each one can be trusted, and what it must never be used for.
 
 ## The data map
 
@@ -45,6 +45,7 @@ They are never a diagnosis, a composite readiness score or a prescription. When 
   - Source detail blocks are not verified laps.
 - **Any other activity:** open it with `get_activity_detail` when `analytics.run_detail` doesn't list it.
   - Answer from its splits and laps; ask for `series` only when the question is about where in time something happened.
+  - The series is `columns` with row arrays. With `every_s` set the bins were thinned to fit: samples that far apart, so take totals from the splits or the summary, and say the spacing when it matters.
   - A window (`from_m`, `to_m`) answers "the last 5 km" and the like; a split's pace is the tool's, never an average of splits.
   - `gaps` are where the samples stopped for 30 s or more. Read them before calling a run short: a large `moved_m` with `hr_after` near `hr_before` suggests the watch was paused while they kept running, and a small `moved_m` with a falling heart rate is a real stop. Ask which it was; never assume.
 - **Inside a run, second by second:** when `get_run_samples` is offered and the question is about seconds (heart rate after each rep, a rep's edges, a pause), open a window with it. Take the window's edges from the run's laps or gaps in `get_activity_detail`.
@@ -58,11 +59,11 @@ They are never a diagnosis, a composite readiness score or a prescription. When 
 - **Race history:** `analytics.race_history` is for taper and race-readiness questions.
   - It describes and never prescribes: compare race by race and name the races. Races under 28 days apart share a `cluster` and count once.
   - Never rank races by 10 km equivalents, and never promise a race time from it.
-- **Long history:** `analytics.long_history` is what years of running say, beyond the half year the rules read. `history_from` is how far back "ever" goes; say it with any "ever" or "your best".
-  - **Returns after a break:** name what they held before (`previous_peak`, `weeks_held`) and how their past comebacks went (`comebacks`), and ask how those returns felt. A comeback's `reason` and `area` are the athlete's word on why it happened; name a past injury as their history, never as a risk verdict. Where it bears on a build, say so once: a previous injury is the best-supported injury risk factor (`load-previous-injury-strongest-risk-factor`). A `didnt_record` stretch was running the data never saw: usual volume and return credit leave its weeks out. A fast past comeback without one is not proof it was safe. It never sets this week's step.
-  - **Past breaks:** `past_breaks` lists stops, drops and breaks they told of, with `signs` of what the data shows. A sign is never a reason: never tell them why a break happened. Raise one only as the agenda's `break_reason` (`references/past-breaks.md`); when they bring up that stretch, use it, and save what they say as `break_reason`.
+- **Long history:** `analytics.long_history` is what years of running say, beyond the half year the rules read. The profile's `history` is its summary, served every chat: the peak, the biggest week, best races and the breaks they explained. `history_from` is how far back "ever" goes; say it with any "ever" or "your best".
+  - **Returns after a break:** `references/plan.md` says how their past comebacks and what they held before go beside a return.
+  - **Past breaks:** `past_breaks` lists stops, drops and breaks they told of, with `signs` of what the data shows, `cues` to ask with and, on one that began in a race's recovery, `explained_by`. A sign is never a reason: never tell them why a break happened. Raise one only as the agenda's `break_reason` (`references/past-breaks.md`); when they bring up that stretch, use it, and save what they say as `break_reason`.
   - **Goal setting:** a build toward a volume they held before is a return, not new ground. Say so, beside what the plan's bounds allow.
-  - **Race ambitions:** `previous_peak` goes beside the race prediction's range, never instead of it.
+  - **Race ambitions:** `references/race-times.md` says how `previous_peak` and the best race go beside the range.
   - **A first-year runner** (`running_years` 0, or `latest_year_regular` false) gets injured more often per hour than an experienced one. Weigh that when they want more volume. It changes no rule.
   - **Planning and plan reviews:** read `race_history`'s lead-ins and the timeline's weekly rows too, not only for race questions: they show what each past build held.
   - `unavailable` with `under_52_weeks` means the history is too short to say. Don't guess at it.
@@ -82,6 +83,7 @@ When `analytics.training_log` is present, read `training_log.json` by section.
   - A low-confidence label (`conf`) is a question for the athlete, not a fact.
     - With `label_asks` in the profile, and only for a run they are talking about: ask once, in one line, what it was ("was that 6×800?"), and save their answer as `run_kind`. Never about runs they haven't raised, and never as a list in the weekly review.
   - Across a day in `anchors.jumps`, compare paces, not labels.
+  - A run marked `told_conditions` (a `cond:` mod for each condition) is one they said something outside slowed: it counts as the session it was, but its pace is not fitness. Heart rate at pace, decoupling and durability are blank for it (reason `told_conditions`), T leaves it out (`paces.set_aside`), and the baselines don't read it. A race keeps all of them. How to talk about it: **A run slowed from outside** in `references/coaching-voice.md`.
 - **The rules' inputs:** `coaching_guidance` reads its intensity inputs from the newest completed weeks' rows, which `analytics.training_log.completed_weeks` carries as the file has them.
 - **The flags in `recent_days`:** the `quality` flag (steady and progression included), and the `hard` and `easy` flags, are these labels. A run not labelled yet is flagged from its plan, an RPE or its name (`quality_basis` says which), so prefer the log's label.
   - `long_run` is measured against the log's long threshold, so the two agree on long runs. The context times a run by its moving time, though, and the log by its samples.
@@ -101,8 +103,10 @@ When `analytics.training_log` is present, read `training_log.json` by section.
 - **Targets and heart rate:**
   - A planned target is not an observed result.
   - Never diagnose controlled heart rate from a sensor-artifact flag or missing heart rate. Check the sensor data before reading it.
+  - Before comparing a run's heart rate with other runs, check its `hr_sensor` in query_facts (`run_labels` or `activities`). A strap or armband and the wrist can read differently at the same pace, so compare runs measured by the same sensor, and name a switch before reading it as fitness or fatigue.
   - Missing median heart rate or drift can't be replaced by a lap-average heart rate.
 - **Older runs:** for runs older than the calendar's window, the log's `plan` and `verdict` are the comparison. A plan with no matched run doesn't prove it was skipped.
+- **What they told about past runs:** in query_facts, `run_labels.conditions` lists what slowed a run by their word, and `checkins` keeps every day's check-in until they forget it. `injuries` holds each injury or niggle they told of, by area and dates, with the 12 weeks before it summarized as a race's lead-in (`lead_in_start`..`lead_in_end`, a `periods` row of kind `injury_lead_in`). Read the lead-in as context only: never tell them the training caused it.
 - **Benchmarks:** a benchmark comparison needs a comparable protocol, route, sensor and conditions.
 
 ## The athlete's reported background
