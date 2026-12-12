@@ -25,6 +25,7 @@ The coach starts from a research-backed baseline, and the athlete reshapes it. A
 - **One line in their words,** with its `scope`: `coaching`, `workouts` or `views`. A chart is one line naming what it shows, over what period and how, e.g. "Mondays: easy-run HR at pace by week, last 12 weeks, as a line".
 - **Changing one:** close the old item and add the new one in the same `save_coach_memory` call.
 - **Who writes a kind of session:** where `save_coach_memory` takes `plan_share`, save it as `references/plan-share.md` says.
+- **Noticed moments:** where `save_coach_memory` takes `noticed_off`, save it as `references/noticed.md` says.
 - **At most 20 open.** A save past that is refused: ask which one to drop.
 - **What they remember:** list preferences with the rest of memory when asked (`references/memory.md`), and forget one with `forget_coach_memory` as for any item.
 

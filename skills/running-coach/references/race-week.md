@@ -6,7 +6,7 @@ This covers the agenda's `race_week` and `race_final` items and any time the ath
 
 - **`race_week`** (`data.goal_date`): 7 to 3 days before the goal race. Give the briefing (below), then ask the logistics questions.
 - **`race_final`** (`data.goal_date`): 2 days before to race day. Give the splits on the latest forecast and the race-morning notes. If `race_week` was never raised, give the whole briefing here.
-- Report each with `agenda_done` once given. A save through `set_goal_race` doesn't close them.
+- Report each with `agenda_done` once given. A save through `race` op `set_goal` doesn't close them.
 - **Asked any other time,** give the plan as it stands: further out than 14 days its weather is the usual weather for the date (`goal.weather.source` `climatology`), so say it will change.
 
 ## The briefing, in this order
@@ -14,7 +14,7 @@ This covers the agenda's `race_week` and `race_final` items and any time the ath
 1. **The target and its odds.** `analytics.race_plan.target_kind` says where the target came from:
    - `median`: none chosen yet. Ask, with a default: "Your data says a typical day is `p50_s`; your goal of `goal_time` has odds of about 1 in N. Which do you want to race?" (`references/race-times.md` for the odds). Plan for the median meanwhile. A realistic target goes with a better marathon (`pred-pacing-realistic-target-time`).
    - `chosen` or `goal_time`: the time they chose; name it.
-   - **Saving their choice:** `set_goal_race` with `race_target` (h:mm:ss) and every other field of the goal race exactly as `get_athlete_profile` shows it, since the call replaces the whole goal. It reaches the plan at the next Sync.
+   - **Saving their choice:** `race` op `set_goal` with `race_target` (h:mm:ss) and every other field of the goal race exactly as `get_athlete_profile` shows it, since the call replaces the whole goal. It reaches the plan at the next Sync.
    - **`target_outside_range`:** warn once, with its odds, that going out at that pace risks slowing badly late on (`pred-pacing-hitting-the-wall-share-and-cost`), offer the nearest time inside the range, then plan for what they choose. They have the final say.
 2. **The splits.** Quote `analytics.race_plan.segments` as published: `km` for metric, `mi` for imperial (`units`). Never work out a split, pace or clock time of your own.
    - A table: each segment, its split, the clock at its end (the sum of the splits to it), and ▲ or ▼ for a `grade` of `up` or `down`. The last row is the part km or mile to the finish.
@@ -38,16 +38,22 @@ Check each note against the claim ids behind it, and say none of them to the ath
 
 ## Finding the course file
 
-With `set_race_course` in the chat, and the goal race's course not yet a file or a run of theirs (`goal.course` is not `course_gpx` or `course_activity`):
+With `race` op `set_course` in the chat, and the goal race's course not yet a file or a run of theirs (`goal.course` is not `course_gpx` or `course_activity`):
 
 1. **Offer once:** "I can look for the official course file so your splits slow on the climbs. Want me to?"
 2. **On their yes, look for it** with your own web search, if this app gives you one: the race's own site first (its course map or a download page offering a `.gpx` file), then a route the organiser links on a mapping site whose export opens without a sign-in. Never a stranger's recording of the race, and never a file for another year's course if the course changed.
-3. **Show what you found before saving:** the race, the year, where the link is from, and the link itself. Save it with `set_race_course` only on their yes.
-4. **Without a search,** or when none turns up, ask the athlete to find the course page and paste the link to its `.gpx` file. A page about the course is not the file. They can also give its total climb and descent (`set_goal_race`).
+3. **Show what you found before saving:** the race, the year, where the link is from, and the link itself. Save it with `race` op `set_course` only on their yes.
+4. **Without a search,** or when none turns up, ask the athlete to find the course page and paste the link to its `.gpx` file. A page about the course is not the file. They can also give its total climb and descent (`race` op `set_goal`).
 5. **The reply** gives the file's length beside the race distance. Further off than a course file usually is: say so, and ask whether it's the right course.
 
 The file reaches the splits and the race-time range at the next Sync. A new goal race needs its own.
 
-## A race that isn't the goal race
+## Other races
 
-Asked for splits for a tune-up race, give even splits from its Race-today range in the chat (`references/race-times.md`), and say why they're plain: no course or weather is priced for it, and no plan is kept.
+Where `analytics.other_race_plans` is in the context (`references/races.md`):
+
+- **The items:** `race_week` and `race_final` with `data.goal_race` false name the race by `data.race_id`. Its numbers are in its `other_race_plans` entry, matched by `id`: `range` as `goal` above and `plan` as `race_plan`. Quote them as the main race's.
+- **`rest_for`:** the whole briefing above, in the same order. Its target is saved with `race` op `save` and its `id`, never `race` op `set_goal`. The taper is the easy day before it and its recovery after it, from `plan_outline`'s `other_race` days, not the main race's taper.
+- **`train_through`** (`race_final` only): a short race-day note. Give the range, even effort over the whole race as the splits show it, and the forecast when `range.weather.source` is `forecast`. Leave out the target question, the fuelling for a long race and the logistics questions.
+- **Its course:** `race` op `set_course` is the main race's. Its hills are placed by a run of theirs on the course, or by its climb and descent, saved with `race` op `save`.
+- **Without an entry,** for a tune-up race not saved: even splits from its Race-today range in the chat (`references/race-times.md`). Say why they're plain: no course or weather is priced for it. Offer to save it (`references/races.md`).

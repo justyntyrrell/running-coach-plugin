@@ -15,6 +15,7 @@ The outline says how many hard sessions a week holds and the stage's rules say w
 - **Opening the runs:** before you choose a hard day's session, open the last runs of each label you might use with `get_runs` and `label` (`threshold`, `intervals`, `steady`, `long`, `race`…): 3 to 5 is usually enough, with `since` set to the stage's `since` for this stage alone. Every row has its `work` (e.g. `5x1.6k @3:25 (T+1%) r1:00 jog`), its plan verdict, the athlete's effort and feel marks and note, and, on a quality run, its `facts`:
   - `reps`: each rep's pace in s/km, heart rate, metres, moving seconds, start (seconds into the run), the planned step it matched and that step's band
   - `rests`: each rest between two reps as its start (seconds into the run), seconds, metres and stand, walk or jog
+  - `strides`: each stride found in the run (any run, an easy one too) as its start (seconds into the run), seconds and pace in s/km
   - `fade_pct`: the last third of the reps against the first third, + when they slowed
   - `vs_last`: heart rate in bpm and pace in % (- faster) against the last session of that label in the same band, and its `date`
   - `next_easy`: the next day's easy run against the 28-day easy median, heart rate and grade-adjusted pace, and its feel
