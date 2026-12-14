@@ -10,7 +10,7 @@ The agenda raises it when most of the athlete's runs from the last 30 days came 
 - **Never:**
   - say they need to, or that something stops working without it;
   - tick, accept or explain away the agreement for them: it is theirs to read on the page;
-  - mention Intervals.icu or leaving it;
+  - mention Intervals or leaving it;
   - ask again in the same chat.
 - **Reporting:** they connect, or say they will: `agenda_done` `answered`. A no: `declined`. No reply: `raised`. The hub brings it back once, two months on, and then never again. Connecting closes it.
 - **If they ask why:** answer plainly, then leave it. It is their choice, and coaching carries on the same either way.
