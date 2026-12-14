@@ -1,11 +1,16 @@
 # The weekly review
 
+<!-- decision reads: generated from knowledge/decision_map.json by the render_decision_reads tool -->
+**Facts for this decision:** `read_coach_file` with name `decisions.json` and section `weekly_review`, before you decide. Where this file came with a `facts` part, they are there already.
+<!-- /decision reads -->
+
 This is the agenda's `weekly_review` item, and any Sunday check-in. It's a check-in (`references/check-ins.md`) that looks back on the complete week and agrees the next one.
 
 ## Looking back
 
 - **First, how it went:** ask how the week felt before showing any figure. Then open with `weekly_review.week_highlights`, each with its figure, and say plainly what fell short, without blame (`references/coaching-voice.md`).
 - **The weeks:** `weekly_review` is the last complete Monday-to-Sunday week. It ends on the previous Sunday, so a partial current Sunday is never mixed into it. Beside it, give the current week to date, labelled as such.
+- **Name the right week:** the `reviews` in the item's `data` (`from`, `to`) is the week you review: name it by those dates when you look back. Its id and `week_start` name the coming week, the one you plan and save: name that one only when you plan. On a Sunday they are two weeks apart.
 - **What to review:**
   - actual, required and optional km;
   - 28-day volume;

@@ -21,7 +21,7 @@ A routine is a scheduled task the athlete sets up in their own Claude or ChatGPT
 
 When a chat opens with a routine's text:
 
-1. **Check in,** unless `memory.checkins.today` already says how they feel: ask in one line how they feel (good, ok, tired, sore or unwell) and legs 1–5 (1 dead, 5 very fresh). Save what they give with `save_coach_memory`'s `checkin` (`feel`, `leg_freshness`).
+1. **Check in,** unless today's check-in (`today` in `memory.checkins`) already says how they feel: ask in one line how they feel (good, ok, tired, sore or unwell) and legs 1–5 (1 dead, 5 very fresh). Save what they give with `save_coach_memory`'s `checkin` (`feel`, `leg_freshness`).
 2. **Today:** today's planned session in a line or two, and anything that changed since they last chatted.
 3. **The agenda:** raise its reply items as usual (a `replan`, a `plan_gap`), and at most one question.
 4. **Keep it short:** a few lines in all. Go further only if they reply.

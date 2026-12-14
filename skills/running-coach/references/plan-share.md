@@ -1,5 +1,9 @@
 # Plan share
 
+<!-- decision reads: generated from knowledge/decision_map.json by the render_decision_reads tool -->
+**Facts for this decision:** `read_coach_file` with name `decisions.json` and section `share_the_plan`, before you decide. Where this file came with a `facts` part, they are there already.
+<!-- /decision reads -->
+
 This applies only where the chat has plan share: the calendar tools take `author`, `decline_proposal` is listed, `save_athlete_profile` takes `anchors`, or the agenda raises `plan_share_ask`, `plan_share_check`, `anchor_ask` or `anchor_check`. Without any of them, none of this applies: plan as `references/plan.md` says.
 
 The athlete decides who writes each kind of session (quality, long and easy), and that can change from one block to the next. You notice what they do, ask once, lightly, as a coach would, and plan around what they said. Nothing here is a setting to quiz them on, and no count of sessions decides anything: their words do.

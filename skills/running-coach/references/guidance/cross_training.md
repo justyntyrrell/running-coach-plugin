@@ -1,6 +1,6 @@
 # Cross-training: other endurance sports for runners
 
-Rendered from the coaching knowledge (version a2431231dcc2); never edited by hand.
+Rendered from the coaching knowledge (version 6e6b6cf6fb1d); never edited by hand.
 
 ## Rules
 
@@ -23,13 +23,13 @@ Rendered from the coaching knowledge (version a2431231dcc2); never edited by han
 
 ## Claims
 
-Each with its evidence type, quality, source and link, then what it means in practice.
+Each with its evidence type, quality, source and PubMed id, then what it means in practice.
 
-- **xtrain-added-running-beats-added-swimming** (rct, low quality; Foster 1995, https://pubmed.ncbi.nlm.nih.gov/7649149/): Cross-training on top of running can help, but adding the same extra training as running helps more: when the aim is running fitness and the legs can take it, prefer more running.
-- **xtrain-cross-training-never-exceeds-specific** (narrative_review, very_low quality; Tanaka 1994, https://pubmed.ncbi.nlm.nih.gov/7871294/): Treat other sports as support for aerobic fitness, not as running: specificity matters more the better trained the runner.
-- **xtrain-cycling-threshold-hr-lower-than-running** (observational, moderate quality; Price 2022, https://pubmed.ncbi.nlm.nih.gov/35329246/): Running heart-rate zones do not carry to the bike: judge a ride by effort or by the athlete's own cycling zones, and expect a hard ride to show a lower heart rate than a run of the same effort.
-- **xtrain-cycling-vs-running-no-clear-difference** (meta_analysis, low quality; Menges 2026, https://pubmed.ncbi.nlm.nih.gov/42267259/): Cycling can stand in for some running for a few weeks without a detectable loss, but do not tell an athlete a ride equals a run: no difference detected is not equivalence.
-- **xtrain-cyclists-lower-bone-density-than-runners** (observational, low quality; Rector 2008, https://pubmed.ncbi.nlm.nih.gov/18191053/): Cycling does not load bone the way running does, so rides never count toward running load or toward readiness for more running; swimming and rowing are also non-weight-bearing, but this study compared cycling only (coach inference for them).
-- **xtrain-half-volume-cycling-offseason-slower** (rct, very_low quality; White 2003, https://pubmed.ncbi.nlm.nih.gov/12741870/): Swapping a large share of running for cycling roughly holds aerobic fitness, but race speed may slip a little more than with running alone.
-- **xtrain-no-fixed-conversion-ratio-practitioners** (observational, very_low quality; Menges 2026, https://pubmed.ncbi.nlm.nih.gov/42712612/): Never convert other sports into running minutes or km with a fixed ratio: no trial validates one, and the practitioners surveyed did not see one fitting.
-- **xtrain-water-running-cycling-hold-2mile-6wk** (rct, low quality; Eyestone 1993, https://pubmed.ncbi.nlm.nih.gov/8427367/): For a runner who cannot run, matched cycling or water running can hold race fitness for about 6 weeks; match the frequency, duration and intensity of the running it replaces.
+- **xtrain-added-running-beats-added-swimming** (rct, low quality; Foster 1995, PMID 7649149): Cross-training on top of running can help, but adding the same extra training as running helps more: when the aim is running fitness and the legs can take it, prefer more running.
+- **xtrain-cross-training-never-exceeds-specific** (narrative_review, very_low quality; Tanaka 1994, PMID 7871294): Treat other sports as support for aerobic fitness, not as running: specificity matters more the better trained the runner.
+- **xtrain-cycling-threshold-hr-lower-than-running** (observational, moderate quality; Price 2022, PMID 35329246): Running heart-rate zones do not carry to the bike: judge a ride by effort or by the athlete's own cycling zones, and expect a hard ride to show a lower heart rate than a run of the same effort.
+- **xtrain-cycling-vs-running-no-clear-difference** (meta_analysis, low quality; Menges 2026, PMID 42267259): Cycling can stand in for some running for a few weeks without a detectable loss, but do not tell an athlete a ride equals a run: no difference detected is not equivalence.
+- **xtrain-cyclists-lower-bone-density-than-runners** (observational, low quality; Rector 2008, PMID 18191053): Cycling does not load bone the way running does, so rides never count toward running load or toward readiness for more running; swimming and rowing are also non-weight-bearing, but this study compared cycling only (coach inference for them).
+- **xtrain-half-volume-cycling-offseason-slower** (rct, very_low quality; White 2003, PMID 12741870): Swapping a large share of running for cycling roughly holds aerobic fitness, but race speed may slip a little more than with running alone.
+- **xtrain-no-fixed-conversion-ratio-practitioners** (observational, very_low quality; Menges 2026, PMID 42712612): Never convert other sports into running minutes or km with a fixed ratio: no trial validates one, and the practitioners surveyed did not see one fitting.
+- **xtrain-water-running-cycling-hold-2mile-6wk** (rct, low quality; Eyestone 1993, PMID 8427367): For a runner who cannot run, matched cycling or water running can hold race fitness for about 6 weeks; match the frequency, duration and intensity of the running it replaces.

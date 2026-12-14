@@ -1,4 +1,4 @@
-# Pace Puffin
+# Pace Puffin Running Coach
 
 Coaching from your own runs.
 
@@ -18,9 +18,21 @@ Before you connect: you make your Pace Puffin account the first time you connect
 
 Pace Puffin is a training tool, not medical advice.
 
+## What it can change
+
+Most of what the coach does only reads your data. A few things write, send or delete, always in your own Pace Puffin account and only after you say yes in the chat:
+
+- **Your training calendar** in Pace Puffin. It can add or change a workout, or write a whole week, which replaces and so deletes the workouts already in it. A draft week waits for your yes, and a no is recorded. Tools: create_planned_workout, update_planned_workout, plan_week, propose_week, decline_proposal.
+- **Your races and profile.** It can save, change or remove a race, its course and your answers about past races, and save your profile. Tools: race, save_athlete_profile.
+- **What the coach remembers.** It can save a check-in, an agreement or a note, and delete one for good. It also marks which questions it has asked. Tools: save_coach_memory, forget_coach_memory, agenda_done.
+- **Your run history.** It can drop, edit, join or add runs after showing you a preview, and any fix can be undone. It can bring in your history from a Strava or Garmin export link you paste, and start a fresh sync. Tools: fix_runs, import_history_link, import_garmin_export, sync_now.
+- **Messages to us.** It can send your message to Pace Puffin support, who may email you back, including a request to delete your account and all your data, done within 7 days. Tool: send_feedback.
+
+Nothing it does publishes anything, takes a payment, or gives anyone else access to your data.
+
 ## Setup
 
-Install the plugin, then connect its server (https://pacepuffin.com/mcp) when Claude asks: you sign in to your Pace Puffin account there. Then try:
+Add the plugin from Customize → Plugins in Claude. Claude then connects the coach, or asks you to sign in: use your email address and the six-digit code we email you. Its server is https://pacepuffin.com/mcp. Then try:
 
 - Give me today's check-in.
 - How did my last run go?
