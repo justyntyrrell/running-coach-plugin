@@ -106,8 +106,8 @@ When `analytics.training_log` is present, read `training_log.json` by section.
   - Keep doubles separate, and name each in a reply as **Which run** in `references/coaching-voice.md` says. A `DUPLICATE_SUSPECT` pair may be one run recorded twice, and it counts twice: ask before calling it a double.
 - **Reps:**
   - Never count recoveries, warm-ups or cool-downs as work reps.
-  - `execution.blocks` groups laps into efforts, since auto-laps split one rep into several laps.
-  - `completed_reps` counts work blocks that match the planned reps within 15%.
+  - `execution.blocks` holds each rep the training log found, at its pace adjusted for hills. `matched_rep` is the planned rep it was, null when it matched none.
+  - `completed_reps` counts the planned reps the log matched, as its verdict does.
   - `work_blocks` counts the work in an unplanned session.
 - **Targets and heart rate:**
   - A planned target is not an observed result.
