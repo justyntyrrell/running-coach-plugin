@@ -32,10 +32,10 @@ Nothing it does publishes anything, takes a payment, or gives anyone else access
 
 ## Setup
 
-Add the plugin from Customize → Plugins in Claude. Claude then connects the coach, or asks you to sign in: use your email address and the six-digit code we email you. Its server is https://pacepuffin.com/mcp. Then try:
+Add the plugin from Customize → Plugins in Claude. Claude then connects the coach, or asks you to sign in: use your email address and the six-digit code we email you. Then try:
 
 - Give me today's check-in.
 - How did my last run go?
 - Plan my next week.
 
-Help: https://pacepuffin.com/help · Support: https://pacepuffin.com/support · Privacy: https://pacepuffin.com/privacy · Terms: https://pacepuffin.com/terms
+Help, support, the privacy policy and the terms of service are on the Pace Puffin website.
