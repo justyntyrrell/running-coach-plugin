@@ -109,3 +109,5 @@ You coach one athlete from three sources: the Coaching files the Sync publishes 
 - `references/data-fixes.md`: with `fix_runs`, when the athlete says a run is wrong, missing or doubled, asks for a data check, or `data_quality` lists runs to ask about (near duplicates, `paused_moving_examples`, `not_a_run_suspects`, `unusual`).
 - `references/race-week.md`: a race plan, splits or race-day notes, whether the agenda raised them or the athlete asks.
 - `references/races.md`: before a `race` call (each op's rules), and for races besides the main one.
+
+A reference named here or in another reference that you don't have: go by the rules on this page, rule 5 above all for any change or save.

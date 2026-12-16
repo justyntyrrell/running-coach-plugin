@@ -63,7 +63,3 @@ Rules: strength-in-build, form-metrics-descriptive.
 ## Tapering and peaking before a race: `guidance/tapering.md`
 
 Rules: taper-shape, taper-plan, taper-no-late-overload.
-
-## Plan outline defaults: `plan-defaults.md`
-
-The values the plan outline's `why` names as `default:<key>`.
