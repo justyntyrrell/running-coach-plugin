@@ -15,16 +15,3 @@ Rendered from the coaching knowledge (version 6e6b6cf6fb1d); never edited by han
 **Alternatives:**
 
 - Hold the long run steady and add volume elsewhere when the recent longest run is already near the target.
-
-**Claims:** longrun-marathon-training-dose, longrun-economy-durability, load-single-session-spike-vs-30day-longest, longrun-longest-run-marathon-time-plateau, longrun-longest-run-half-marathon-time, longrun-length-not-injury-risk, longrun-short-longest-run-race-injury.
-
-## Claims
-
-Each with its evidence type, quality, source and PubMed id, then what it means in practice.
-
-- **longrun-economy-durability** (observational, low quality; Zanini 2026, PMID 40878015): Regular long runs plausibly build durability, the ability to hold economy late in a race, which matters for the half marathon and beyond.
-- **longrun-length-not-injury-risk** (observational, low quality; Fokkema 2020, PMID 32421886): No evidence supports a fixed cap on long-run length for injury; the limit that has support is relative to the runner's own recent longest run.
-- **longrun-longest-run-half-marathon-time** (observational, low quality; Fokkema 2020, PMID 32421886): A half marathoner's long run can grow past the race distance; that went with faster, more even races.
-- **longrun-longest-run-marathon-time-plateau** (observational, low quality; Fokkema 2020, PMID 32421886): Grow a marathoner's long run toward about 30-35 km; past that, more length did not go with faster finishes.
-- **longrun-marathon-training-dose** (meta_analysis, low quality; Doherty 2020, PMID 31704026): For a marathon, building weekly volume and several long runs is supported as a direction; the size of each step still comes from load-progression evidence and the athlete's tolerance.
-- **longrun-short-longest-run-race-injury** (observational, low quality; Toresdahl 2022, PMID 33750264): Growing the long run toward the race's demands may protect on race day, as the race is then a smaller jump over the longest run.

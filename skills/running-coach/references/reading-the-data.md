@@ -107,6 +107,12 @@ When `analytics.training_log` is present, read `training_log.json` by section.
 - **Reps:**
   - Never count recoveries, warm-ups or cool-downs as work reps.
   - `execution.blocks` holds each rep the training log found, at its pace adjusted for hills. `matched_rep` is the planned rep it was, null when it matched none.
+  - `no_target` is why a rep has no target pace, null where it has one. Never judge such a rep fast or slow. Say the reason when it matters, in these words:
+    - `no_plan`: no planned workout matched to this run
+    - `not_matched`: not matched to a planned rep
+    - `zone_no_threshold`: no threshold pace that day to set one from
+    - `hr_step`: a heart-rate target, not a pace
+    - `no_pace_in_step`: no pace in the planned step
   - `completed_reps` counts the planned reps the log matched, as its verdict does.
   - `work_blocks` counts the work in an unplanned session.
 - **Targets and heart rate:**

@@ -68,5 +68,5 @@ Read its `note`. With `available: false`, `reason` says why there is none yet, a
 
 - **To yourself:** cite claim ids. They are how you check that advice rests on a claim.
 - **To the athlete:** speak as a knowledgeable coach would. Never write an id, a field or a key, in backticks or out (`long-run-spike`, `limit:<id>`, `default:<key>`): say what it means. Say what the evidence found and how strong it is in a few words ("a large study of new runners found...", "the trials point the same way, but they're small"). Name a claim's source, evidence type and quality ("Bosquet 2007, a meta-analysis of moderate quality") when the athlete asks why, or when a decision turns on it.
-- **The link and what it means in practice** are in the domain's file in `references/guidance.md`. Give the link when the athlete asks.
+- **The paper's PubMed id and what it means in practice** are in the domain's file in `references/guidance.md`, where that file lists its claims. Give the id when the athlete asks. Where it lists none, give the claim's `source` (author and year) from `coaching_evidence.<id>`, and never an id or a link from memory.
 - **The plan outline's defaults:** a `why` of `default:<key>` names one, with its value and basis in `references/plan-defaults.md`.

@@ -17,8 +17,6 @@ Rendered from the coaching knowledge (version 6e6b6cf6fb1d); never edited by han
 - One maintenance session a week when running load is at its peak.
 - Plyometrics-led work for an athlete without access to heavy lifting, accepting a smaller economy effect.
 
-**Claims:** strength-heavy-over-plyometric-economy, strength-physiological-determinants, strength-economy-highly-trained, strength-jump-training-runners, strength-injury-prevention-all-sports, strength-runner-prevention-programs-null, recovery-cold-water-blunts-strength, strides-explosive-training-economy.
-
 ### form-metrics-descriptive
 
 **Guidance:** The latest run recorded running-form metrics (cadence, ground contact, vertical oscillation or ratio, step length). Read them as description, never as a target for economy: single form variables explained little of the differences in economy between runners.
@@ -28,20 +26,3 @@ Rendered from the coaching knowledge (version 6e6b6cf6fb1d); never edited by han
 **Uncertainty:** The meta-analysis is cross-sectional and between runners: it does not test changing one runner's form.
 
 **Alternatives:**
-
-
-**Claims:** strength-biomechanics-explain-little-economy.
-
-## Claims
-
-Each with its evidence type, quality, source and PubMed id, then what it means in practice.
-
-- **strength-biomechanics-explain-little-economy** (meta_analysis, moderate quality; Van Hooren 2024, PMID 38446400): Do not cue form changes (contact time, stride length) for economy; small cadence or stiffness links are not a reason to overhaul a runner's gait.
-- **strength-economy-highly-trained** (meta_analysis, low quality; Balsalobre-Fernández 2016, PMID 26694507): Strength training is worth keeping in a trained runner's week; the effect is on economy, not VO2max.
-- **strength-heavy-fatigued-5min-power-cyclists** (rct, low quality; Rønnestad 2011, PMID 19903319): Supports heavy leg strength work as a way to protect the finish of a long event, alongside the runner trial on the same question. It is cyclists, mostly men, in one small trial, so use it as supporting evidence for runners, not as a runner effect size.
-- **strength-heavy-over-plyometric-economy** (meta_analysis, moderate quality; Eihara 2022, PMID 36370207): Favour heavy, low-repetition lower-body lifting (working toward >=90% 1RM) for 2 sessions a week over 10+ weeks; plyometrics are a complement, not a substitute.
-- **strength-heavy-plyo-fatigued-tte-runners** (rct, moderate quality; Zanini 2025, PMID 40016936): Treat two short sessions a week of heavy lifting plus jumps as a way to hold economy and a late-race surge after long, steady running, not only fresh economy. The evidence is one 10-week trial in men of about 39-minute 10K ability, measured as time to exhaustion on a treadmill rather than a race, so present the size of the gain as uncertain.
-- **strength-injury-prevention-all-sports** (meta_analysis, moderate quality; Lauersen 2018, PMID 30131332): Strength work is a plausible durability tool; this evidence comes mostly from team and field sports, so its size in runners is uncertain.
-- **strength-jump-training-runners** (meta_analysis, moderate quality; Ramirez-Campillo 2021, PMID 33956587): Short plyometric work (low volume, progressed) is a reasonable addition for economy and speed; introduce it gradually because it adds impact load.
-- **strength-physiological-determinants** (systematic_review, moderate quality; Blagrove 2018, PMID 29249083): Two to three varied strength sessions a week are a reasonable default; concerns about added mass or lost aerobic fitness are not supported.
-- **strength-runner-prevention-programs-null** (meta_analysis, low quality; Wu 2024, PMID 38261240): Do not promise injury protection from a home strength routine; if strength is prescribed for durability, consistency and supervision or accountability may matter.
