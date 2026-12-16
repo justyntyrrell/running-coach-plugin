@@ -15,16 +15,3 @@ Rendered from the coaching knowledge (version 6e6b6cf6fb1d); never edited by han
 **Alternatives:**
 
 - Proceed as planned when the athlete feels normal and the last key session went well.
-
-**Claims:** recovery-no-single-overtraining-marker, recovery-hrv-guided-small-edge, recovery-sleep-individualised.
-
-## Claims
-
-Each with its evidence type, quality, source and PubMed id, then what it means in practice.
-
-- **recovery-cold-water-blunts-strength** (meta_analysis, low quality; Malta 2021, PMID 33146851): Avoid routine cold-water immersion straight after strength sessions; after runs it appears neutral for endurance adaptation.
-- **recovery-hrv-guided-small-edge** (meta_analysis, low quality; Manresa-Rocamora 2021, PMID 34639599): Use HRV as one input for adjusting intensity day to day, not as a gate; any performance benefit over a sensible fixed plan is small.
-- **recovery-no-single-overtraining-marker** (consensus, low quality; Meeusen 2013, PMID 23247672): Never call overreaching from one metric such as HRV or resting heart rate; combine performance trends, mood and fatigue.
-- **recovery-self-report-tracks-load-best** (systematic_review, moderate quality; Saw 2016, PMID 26423706): How the athlete says they feel is the most responsive signal of how they are absorbing training; a good HRV or resting heart rate does not outweigh a poor self-report.
-- **recovery-sleep-individualised** (consensus, low quality; Walsh 2020, PMID 33144349): Treat a run of short or poor sleep as context for the day's decision and ask how the athlete feels; avoid rigid sleep targets.
-- **recovery-techniques-soreness-not-adaptation** (meta_analysis, low quality; Dupuy 2018, PMID 29755363): Recovery modalities are optional comfort tools: fine when they help the athlete feel ready, but they do not replace easy days and sleep.
