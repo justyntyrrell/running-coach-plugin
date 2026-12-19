@@ -1,12 +1,12 @@
 # Coaching guidance
 
-Rendered from the coaching knowledge (version 6e6b6cf6fb1d); never edited by hand.
+Rendered from the coaching knowledge (version 778b4d6ec681); never edited by hand.
 
 `coaching_guidance.active[]` in `coach_context.json` names each rule that applies today by `id` and `domain`, with `why_now`, `personal_evidence` and `uncertainty`. The claims it rests on, with their evidence, are in `coaching_evidence.<id>`. A rule's guidance, purpose and alternatives are in its domain's file below. Where a file lists its claims, each has its practical implication and PubMed id, under the claim's own domain, which can differ from its rule's.
 
 ## Coaching voice: how feedback is phrased, and what it does to motivation and persistence: `guidance/coaching_voice.md`
 
-Rules: voice-informational-feedback, voice-run-review, voice-after-miss, plan-fit, voice-weekly-review.
+Rules: voice-informational-feedback, voice-run-review, voice-after-miss, plan-fit, voice-weekly-review, voice-session-focus, voice-race-week, voice-self-talk-on-ask.
 
 ## Cross-training: other endurance sports for runners: `guidance/cross_training.md`
 
