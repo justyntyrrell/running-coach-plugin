@@ -1,6 +1,6 @@
 # Training-load progression, running injury and return to running
 
-Rendered from the coaching knowledge (version 6e6b6cf6fb1d); never edited by hand.
+Rendered from the coaching knowledge (version 778b4d6ec681); never edited by hand.
 
 ## Rules
 
