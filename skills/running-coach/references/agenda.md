@@ -12,7 +12,8 @@ When a question is due, `agenda_due`, near the top of the profile, names the due
 
 ## Closing
 
-- A save through `closed_by` closes its item. Otherwise report each item you raised with one `agenda_done` call in that reply: `raised`, `answered` or `declined`.
+- A save through `closed_by` closes its item. Otherwise report each item with one `agenda_done` call: `raised` for one this reply asks, `answered` or `declined` once they have replied.
+- **Report first, reply last.** Make that call, and any save, before you write the reply, then write the whole reply after it. Words written before a call may never reach the athlete, so an answer followed by `agenda_done` can be lost.
 - **Without `agenda_done` in the chat:** raise only items whose `closed_by` tool the chat has.
 - **Never press.** An item let pass comes back on a later day, and the hub drops it after three chat days unraised, until its facts change (the race question: until the next week).
 

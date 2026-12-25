@@ -13,7 +13,7 @@ The outline says how many hard sessions a week holds and the stage's rules say w
 
   With `session_record` null, there are no labelled sessions yet: build from the shapes in `plan_outline.sessions.kinds` and say there are no past sessions to build on.
 - **Opening the runs:** before you choose a hard day's session, open the last runs of each label you might use with `get_runs` and `label` (`threshold`, `intervals`, `steady`, `long`, `race`…): 3 to 5 is usually enough, with `since` set to the stage's `since` for this stage alone. Every row has its `work` (e.g. `5x1.6k @3:25 (T+1%) r1:00 jog`), its plan verdict, the athlete's effort and feel marks and note, and, on a quality run, its `facts`:
-  - `reps`: each rep's pace in s/km, heart rate, metres, moving seconds, start (seconds into the run), the planned step it matched, that step's band, and its actual pace in s/km over the same stretch as the first (not adjusted for hills)
+  - `reps`: each rep's pace in s/km, heart rate, metres, moving seconds, start (seconds into the run), the planned step it matched, that step's band, and its actual pace in s/km over the same stretch as the first (not adjusted for hills), why it has no pace target, its heart rate peak, and the lowest heart rate in the rest after it (how to read the two: `references/reading-the-data.md`)
   - `rests`: each rest between two reps as its start (seconds into the run), seconds, metres and stand, walk or jog
   - `strides`: each stride found in the run (any run, an easy one too) as its start (seconds into the run), seconds and pace in s/km
   - `fade_pct`: the last third of the reps against the first third, + when they slowed
