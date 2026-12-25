@@ -33,6 +33,7 @@ Save only what the athlete said or agreed to in this chat:
 - **An agreement** spanning more than the one workout a Coach change line records, with an end date at most 8 weeks out.
 - **A decision they agreed to for the weeks ahead,** such as a time trial, a missed one or a declined one (`references/time-trial.md`).
 - **A follow-up,** with the day to raise it. After a low-feel day, set one for the next day or the next run day, to ask how they feel. A pattern you suspect is a follow-up to check, for example "possible: sore legs after hills; check after the next two".
+- **A "one thing to try" they took up** from a run review: a `follow_up` with `topic` `training`, the line in their words, due on the next session of that kind. When it is up it is that day's focus (`references/coaching-voice.md`, **Before a key run**). Nothing else about a focus is saved.
 - **The effort (1–10)** of a run that `list_recent_activities` shows without one.
 - **The week plan** they agreed in the weekly review (`references/weekly-review.md`).
 - **A preference,** when the chat offers the `preference` kind: how they want to be coached, workouts built or charts shown, held until they change it (`references/preferences.md`).
@@ -42,7 +43,7 @@ Save only what the athlete said or agreed to in this chat:
 
 **Where lasting facts go.** A decision drops out of memory after six weeks and a note sooner, so a fact meant to last never goes there:
 - **What slowed or spoiled a run** (snow, heat, feeling unwell, stomach trouble, a niggle, a stop), a race included, when `run_kind` offers `conditions`: `conditions` on that run, with their words as the `note`. Later Syncs keep it with the run for good. When to save it and what to say: **A run slowed from outside** in `references/coaching-voice.md`.
-- **Whether a run was a race, and run all-out:** `race` op `confirm` (`references/race-questions.md`). A race run all-out on a bad day is `all_out`, with the bad day as conditions on the run where `run_kind` offers them.
+- **Whether a run was a race, and at max effort:** `race` op `confirm` (`references/race-questions.md`). A max-effort race on a bad day is `all_out`, with the bad day as conditions on the run where `run_kind` offers them.
 - **Why a past stretch went quiet:** `break_reason`, as above.
 - **An injury as an event** (where, when it started and ended): `injury`, when the chat offers it.
 - **Injuries, limits and schedule now:** the profile's `injuries_and_limits` and `schedule_constraints`, on their yes (rule 5).

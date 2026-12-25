@@ -1,6 +1,6 @@
 # Recovery after a race
 
-Rendered from the coaching knowledge (version 6e6b6cf6fb1d); never edited by hand.
+Rendered from the coaching knowledge (version 6c791e7e9182); never edited by hand.
 
 ## Rules
 
