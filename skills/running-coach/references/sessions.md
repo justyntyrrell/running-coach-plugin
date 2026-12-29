@@ -1,5 +1,9 @@
 # Choosing the sessions
 
+<!-- decision reads: generated from knowledge/decision_map.json by the render_decision_reads tool -->
+**Facts for this decision:** `read_coach_file` with name `decisions.json` and section `choose_the_sessions`, before you decide. Where this file came with a `facts` part, they are there already.
+<!-- /decision reads -->
+
 This applies when `references/plan.md` composes a week with hard sessions in it, and the connector's `get_runs` takes a `label`, or `app_tools.missing_args` in the profile names `get_runs`' `label` (the athlete's app holds an older list). In that second case, open each label's runs by date: its `last` date in `session_record.families`, and the dates of its earlier runs from `training_log.json`. Say once that the app needs its tool list refreshed, as `app_tools` says. Otherwise, compose as `references/plan.md` says and leave this reference out.
 
 The outline says how many hard sessions a week holds and the stage's rules say which domains it covers. This reference says which session each hard day gets and how it moves on from the last one, from what the athlete's own runs showed. You judge the runs; `propose_week`'s check holds the week to its bounds.
@@ -13,7 +17,7 @@ The outline says how many hard sessions a week holds and the stage's rules say w
 
   With `session_record` null, there are no labelled sessions yet: build from the shapes in `plan_outline.sessions.kinds` and say there are no past sessions to build on.
 - **Opening the runs:** before you choose a hard day's session, open the last runs of each label you might use with `get_runs` and `label` (`threshold`, `intervals`, `steady`, `long`, `race`…): 3 to 5 is usually enough, with `since` set to the stage's `since` for this stage alone. Every row has its `work` (e.g. `5x1.6k @3:25 (T+1%) r1:00 jog`), its plan verdict, the athlete's effort and feel marks and note, and, on a quality run, its `facts`:
-  - `reps`: each rep's pace in s/km, heart rate, metres, moving seconds, start (seconds into the run), the planned step it matched, that step's band, and its actual pace in s/km over the same stretch as the first (not adjusted for hills)
+  - `reps`: each rep's pace in s/km, heart rate, metres, moving seconds, start (seconds into the run), the planned step it matched, that step's band, and its actual pace in s/km over the same stretch as the first (not adjusted for hills), why it has no pace target, its heart rate peak, and the lowest heart rate in the rest after it (how to read the two: `references/reading-the-data.md`)
   - `rests`: each rest between two reps as its start (seconds into the run), seconds, metres and stand, walk or jog
   - `strides`: each stride found in the run (any run, an easy one too) as its start (seconds into the run), seconds and pace in s/km
   - `fade_pct`: the last third of the reps against the first third, + when they slowed
@@ -38,7 +42,7 @@ The outline says how many hard sessions a week holds and the stage's rules say w
   - The stage's rules say the rest: threshold and intervals while building, goal pace in sharpen, sessions kept short and sharp in the taper.
   - Inside that, give the session the athlete ran most and ran well (`stage_count`, the `families` with recent `last` dates), in a format they know.
   - A domain the athlete avoids (no `last`, or a `days_since` far longer than the others) comes in its easiest version, with one line saying why: "intervals: none since May, and this stage's rule covers them; 5x3 min to start".
-- **Structure:** write any structure inside its kind. The bounds per kind are in `references/plan-defaults.md` (`<kind>_structure`: rep, recovery and total work minutes), and the week's check warns past them. These are examples, not a list to choose from:
+- **Structure:** write any structure inside its kind. The bounds per kind are in `references/plan-defaults.md` (under **<kind>_structure**: rep, recovery and total work minutes), and the week's check warns past them. These are examples, not a list to choose from:
   - **threshold** (T): 5x6 min r1 min, 3x10 min r2 min, 2x15 min r3 min, 20 to 30 min continuous
   - **sub_threshold** (S): 10x3 min r1 min, 6x5 min r1 min, 4x8 min r1 min
   - **intervals** (I): 5x3 min r2 min, 4x4 min r2 to 3 min, 6x2 min r2 min
